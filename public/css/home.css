@@ -10,84 +10,176 @@ body{
     font-family: 'Playfair Display SC', serif;
 }
 
-/* NAVBAR */
 
-.navbar{
-    background-color: #2f6d67;
+
+/* ==========================================
+   NAVBAR - VALÉRIA MACIEL ESTÉTICA
+========================================== */
+
+.vm-navbar {
+    width: 100%;
     height: 70px;
+    min-height: 70px;
+
+    background-color: #2f6d67;
+
     display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
     align-items: center;
     justify-content: space-between;
+
     padding: 0 40px;
+    margin: 0;
+
+    box-sizing: border-box;
 }
 
-.navbar ul{
-    list-style: none;
+/* BOTÃO MENU */
 
+.vm-navbar .menu-button {
     display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+    margin: 0;
+
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.vm-navbar .menu-button img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+
+/* LINKS */
+
+.vm-navbar ul {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
 
     gap: 35px;
+
+    list-style: none;
+    margin: 0;
+    padding: 0 25px;
+}
+
+.vm-navbar ul li {
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 0;
+}
+
+.vm-navbar ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+/* FOTO DE PERFIL */
+
+.vm-navbar .cart-icon {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
 
     margin: 0;
     padding: 0;
 }
 
-.navbar a{
-    text-decoration: none;
-    color: white;
-    font-size: 14px;
-    letter-spacing: 1px;
-}
-
-.cart-icon{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    margin-top: 10px;
-
-    color:white;
-}
-
-.cart-icon img{
-    width:30px;
-    height:30px;
-    
-}
-
-.cart-icon p{
-    margin:0;
-    font-size:14px;
-}
-
-
-/* =========================================================
-   BOTÃO MENU
-========================================================= */
-
-.menu-button {
-    background: none;
-    border: none;
-    padding: 0;
-
-    cursor: pointer;
-
+.vm-navbar .cart-icon a {
     display: flex;
     align-items: center;
     justify-content: center;
+    text-decoration: none;
 }
 
-.menu-button img {
-    width: 28px;
-    height: 28px;
-
-    object-fit: contain;
-
-    transition: transform 0.3s ease;
+.vm-navbar .foto-navbar,
+.vm-navbar .iniciais-navbar {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    border-radius: 50%;
+    box-sizing: border-box;
 }
 
-.menu-button:hover img {
-    transform: scale(1.08);
+.vm-navbar .foto-navbar {
+    display: block;
+    border: 2px solid #d6c5a6;
+    object-fit: cover;
+    object-position: center;
 }
+
+.vm-navbar .iniciais-navbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #d9ded2;
+    color: #3e746d;
+
+    font-family: 'Playfair Display SC', serif;
+    font-size: 13px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 900px) {
+    .vm-navbar {
+        padding: 0 20px;
+    }
+
+    .vm-navbar ul {
+        gap: 18px;
+        padding: 0 15px;
+    }
+
+    .vm-navbar ul li a {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 650px) {
+    .vm-navbar {
+        padding: 0 15px;
+    }
+
+    .vm-navbar ul {
+        gap: 10px;
+        padding: 0 10px;
+    }
+
+    .vm-navbar ul li a {
+        font-size: 10px;
+        letter-spacing: 0;
+    }
+
+    .vm-navbar .menu-button img {
+        width: 25px;
+        height: 25px;
+    }
+
+    .vm-navbar .foto-navbar,
+    .vm-navbar .iniciais-navbar {
+        width: 34px;
+        height: 34px;
+        min-width: 34px;
+    }
+}
+
 
 
 /* =========================================================
@@ -104,6 +196,174 @@ body{
 /* =========================================================
    CABEÇALHO DO MENU
 ========================================================= */
+/* ==========================================
+   NAVBAR - VALÉRIA MACIEL ESTÉTICA
+========================================== */
+
+.vm-navbar {
+    width: 100%;
+    height: 70px;
+    min-height: 70px;
+
+    background-color: #2f6d67;
+
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 40px;
+    margin: 0;
+
+    box-sizing: border-box;
+}
+
+/* BOTÃO MENU */
+
+.vm-navbar .menu-button {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+    margin: 0;
+
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.vm-navbar .menu-button img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+
+/* LINKS */
+
+.vm-navbar ul {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+
+    gap: 35px;
+
+    list-style: none;
+    margin: 0;
+    padding: 0 25px;
+}
+
+.vm-navbar ul li {
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 0;
+}
+
+.vm-navbar ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+/* FOTO DE PERFIL */
+
+.vm-navbar .cart-icon {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0;
+    padding: 0;
+}
+
+.vm-navbar .cart-icon a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.vm-navbar .foto-navbar,
+.vm-navbar .iniciais-navbar {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    border-radius: 50%;
+    box-sizing: border-box;
+}
+
+.vm-navbar .foto-navbar {
+    display: block;
+    border: 2px solid #d6c5a6;
+    object-fit: cover;
+    object-position: center;
+}
+
+.vm-navbar .iniciais-navbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #d9ded2;
+    color: #3e746d;
+
+    font-family: 'Playfair Display SC', serif;
+    font-size: 13px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 900px) {
+    .vm-navbar {
+        padding: 0 20px;
+    }
+
+    .vm-navbar ul {
+        gap: 18px;
+        padding: 0 15px;
+    }
+
+    .vm-navbar ul li a {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 650px) {
+    .vm-navbar {
+        padding: 0 15px;
+    }
+
+    .vm-navbar ul {
+        gap: 10px;
+        padding: 0 10px;
+    }
+
+    .vm-navbar ul li a {
+        font-size: 10px;
+        letter-spacing: 0;
+    }
+
+    .vm-navbar .menu-button img {
+        width: 25px;
+        height: 25px;
+    }
+
+    .vm-navbar .foto-navbar,
+    .vm-navbar .iniciais-navbar {
+        width: 34px;
+        height: 34px;
+        min-width: 34px;
+    }
+}
+
 
 .menu-lateral .offcanvas-header {
 
@@ -3285,6 +3545,133 @@ TERMO DE RESPONSABILIDADE
         width: 100%;
         max-width: 280px;
     }
+}
+/* =========================================================
+   PAGINAÇÃO - ANAMNESE
+========================================================= */
+
+.paginacao-anamnese {
+    width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    margin: 0 auto !important;
+}
+
+.paginacao-anamnese nav {
+    display: flex !important;
+    justify-content: center !important;
+}
+
+.paginacao-anamnese nav .pagination {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 5px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.paginacao-anamnese nav .pagination .page-item .page-link {
+    min-width: 38px !important;
+    height: 38px !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    padding: 6px 12px !important;
+
+    border: 1px solid #d6c5a6 !important;
+    border-radius: 0 !important;
+
+    background: transparent !important;
+    color: #2f6d67 !important;
+
+    font-family: 'Playfair Display SC', serif !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+
+    box-shadow: none !important;
+}
+
+.paginacao-anamnese nav .pagination .page-item .page-link:hover {
+    background: #7d958d !important;
+    border-color: #7d958d !important;
+    color: #ffffff !important;
+}
+
+.paginacao-anamnese nav .pagination .page-item.active .page-link {
+    background: #2f6d67 !important;
+    border-color: #2f6d67 !important;
+    color: #ffffff !important;
+}
+
+.paginacao-anamnese nav .pagination .page-item.disabled .page-link {
+    background: transparent !important;
+    border-color: #ddd6c7 !important;
+    color: #aaa !important;
+}
+/* =========================================================
+   PAGINAÇÃO - ANAMNESE
+========================================================= */
+
+.anamnese-page .paginacao-anamnese {
+
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 5px;
+
+    margin: 30px auto 70px !important;
+    padding-bottom: 20px;
+}
+
+
+/* BOTÕES */
+
+.anamnese-page .paginacao-anamnese .pagina-btn {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 6px 12px;
+
+    border: 1px solid #d6c5a6;
+    border-radius: 0;
+
+    background: transparent;
+    color: #2f6d67;
+
+    font-family: 'Playfair Display SC', serif;
+    font-size: 13px;
+    font-weight: 400;
+
+    cursor: pointer;
+    box-shadow: none;
+    transition: 0.3s ease;
+}
+
+/* HOVER */
+
+.anamnese-page .paginacao-anamnese .pagina-btn:hover {
+    background: #7d958d;
+    border-color: #7d958d;
+    color: #ffffff;
+}
+
+/* PÁGINA ATIVA */
+
+.anamnese-page .paginacao-anamnese .pagina-btn.ativo {
+    background: #2f6d67;
+    border-color: #2f6d67;
+    color: #ffffff;
 }
 
 /* =========================================================
@@ -7850,4 +8237,127 @@ PÁGINA
 
     object-fit: cover;
     border-radius: 50%;
+}
+/* =====================================================
+   CORREÇÃO DO CLIQUE NA FOTO DE PERFIL - HOME
+   ===================================================== */
+
+.vm-navbar {
+    position: relative;
+    z-index: 1100;
+}
+
+.vm-navbar .cart-icon {
+    position: relative;
+    z-index: 1101;
+    pointer-events: auto;
+}
+
+.vm-navbar .cart-icon a {
+    position: relative;
+    z-index: 1102;
+    pointer-events: auto;
+    cursor: pointer;
+}
+/* =========================================================
+   FICHA DE ANAMNESE - EDITAR PERFIL
+   ========================================================= */
+
+.editar-perfil-page .bloco-info:has(.btn-acao) {
+    margin: 0 0 20px;
+    padding: 0;
+}
+
+.editar-perfil-page .bloco-info:has(.btn-acao) .titulo-bloco {
+    padding: 12px 20px;
+    margin: 0;
+}
+
+.editar-perfil-page .bloco-info:has(.btn-acao) .conteudo-bloco {
+    padding: 12px 20px 18px;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.editar-perfil-page .bloco-info:has(.btn-acao) .conteudo-bloco p {
+    margin: 0;
+    padding: 0;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   FICHA DE ANAMNESE - EDITAR PERFIL
+   ========================================================= */
+
+.editar-perfil-page .bloco-info:has(.btn-acao) {
+    margin: 0 0 20px;
+    padding: 0;
+}
+
+.editar-perfil-page .bloco-info:has(.btn-acao) .titulo-bloco {
+    padding: 12px 20px;
+    margin: 0;
+}
+
+.editar-perfil-page .bloco-info:has(.btn-acao) .conteudo-bloco {
+    padding: 12px 20px 18px;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.editar-perfil-page .bloco-info:has(.btn-acao) .conteudo-bloco p {
+    margin: 0;
+    padding: 0;
+    line-height: 1.5;
+}
+
+/* BOTÃO DA ANAMNESE */
+
+.editar-perfil-page .bloco-info .conteudo-bloco a.btn-acao {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+
+    width: auto;
+    min-width: 190px;
+    min-height: 45px;
+
+    padding: 12px 25px !important;
+    margin: 0;
+
+    background: #7d958d !important;
+    background-color: #7d958d !important;
+
+    color: #ffffff !important;
+
+    border: none !important;
+    border-radius: 0 !important;
+
+    font-family: "Playfair Display SC", serif !important;
+    font-size: 11px !important;
+    font-weight: 400 !important;
+    letter-spacing: 1px;
+
+    text-align: center;
+    text-transform: uppercase;
+    text-decoration: none !important;
+
+    opacity: 1 !important;
+    visibility: visible !important;
+
+    cursor: pointer;
+
+    transition: background-color .25s ease, transform .2s ease;
+}
+
+.editar-perfil-page .bloco-info .conteudo-bloco a.btn-acao:hover {
+    background: #2f6d67 !important;
+    background-color: #2f6d67 !important;
+    color: #ffffff !important;
 }

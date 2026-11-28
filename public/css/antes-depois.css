@@ -4,107 +4,256 @@
    VALÉRIA MACIEL ESTÉTICA
    ========================================== */
 
-/* Grade que organiza os cards lado a lado */
+
+/* ==========================================
+   FOTO E NOME DA CLIENTE
+   ========================================== */
+
+.perfil-foto-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    margin: 35px auto 15px;
+    text-align: center;
+}
+
+.perfil-foto-container .foto-perfil {
+    width: 145px;
+    height: 145px;
+
+    border-radius: 50%;
+    border: 3px solid #d6c5a6;
+
+    object-fit: cover;
+    object-position: center;
+
+    display: block;
+}
+
+.nome-cliente-antes-depois {
+    margin: 15px 0 0;
+
+    color: #3e746d;
+    font-family: 'Playfair Display SC', serif;
+    font-size: 25px;
+    font-weight: 400;
+    letter-spacing: .5px;
+
+    text-align: center;
+}
+/* ==========================================
+   IDENTIFICAÇÃO DO PERFIL
+========================================== */
+
+.perfil-identificacao {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    margin: 35px auto 30px;
+    text-align: center;
+}
+
+/* FOTO */
+
+.perfil-identificacao .perfil-foto-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.perfil-identificacao .foto-perfil {
+    width: 130px;
+    height: 130px;
+
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+
+    border: 2px solid #d6c5a6;
+}
+
+/* NOME CURSIVO */
+
+.perfil-identificacao .perfil-nome-cliente {
+    margin: 15px 0 0;
+
+    font-family: 'Parisienne', cursive;
+    font-size: 42px;
+    font-weight: 400;
+
+    color: #3e746d;
+    line-height: 1.2;
+}
+
+
+/* ==========================================
+   GRADE DOS CARDS
+   ========================================== */
+
 .grade-antes-depois {
     width: 96%;
     max-width: 1500px;
+
     margin: 35px auto;
+
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 28px;
     align-items: start;
 }
 
-/* Card de cada acompanhamento */
+
+/* ==========================================
+   CARD DE ACOMPANHAMENTO
+   ========================================== */
+
 .card-antes-depois {
     width: 100%;
-    max-width: none;
     min-width: 0;
+
     margin: 0;
-    padding: 24px;
-    background-color: #fff;
-    border: 1px solid #e5e0d5;
-    border-radius: 18px;
-    box-shadow: 0 5px 18px rgba(44, 119, 113, 0.10);
+    padding: 25px 28px;
+
+    background-color: #d9ded2;
+
+    border: none;
+    border-radius: 10px;
+
+    box-shadow: none;
+
     box-sizing: border-box;
+
+    transition: background-color .25s ease;
 }
 
-/* Nome do procedimento */
+.card-antes-depois:hover {
+    background-color: #e3e6dc;
+}
+
+
+/* ==========================================
+   NOME DO PROCEDIMENTO
+   ========================================== */
+
 .card-antes-depois h2 {
     margin: 0 0 12px;
-    color: #2c7771;
+
+    color: #3e746d;
     font-family: 'Playfair Display SC', serif;
-    font-size: 25px;
-    line-height: 1.4;
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: .5px;
+    line-height: 1.5;
+
     text-align: center;
     overflow-wrap: anywhere;
 }
 
-/* Descrição e observações */
+
+/* ==========================================
+   DESCRIÇÃO E OBSERVAÇÕES
+   ========================================== */
+
 .card-antes-depois .descricao-procedimento {
     margin: 0 0 24px;
-    color: #666;
-    font-family: Arial, sans-serif;
-    font-size: 15px;
-    line-height: 1.6;
+
+    color: #77766f;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.8;
+
     text-align: center;
     overflow-wrap: anywhere;
 }
 
-/* Fotos de antes e depois lado a lado */
+
+/* ==========================================
+   FOTOS DE ANTES E DEPOIS
+   ========================================== */
+
 .fotos-antes-depois {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+
     gap: 18px;
     width: 100%;
+
     align-items: start;
 }
 
-/* Cada foto com sua legenda */
+
+/* ==========================================
+   CADA FOTO
+   ========================================== */
+
 .foto-item {
     min-width: 0;
+
     display: flex;
     flex-direction: column;
     align-items: center;
+
     gap: 10px;
 }
 
-/* Legendas Antes e Depois */
+
+/* ==========================================
+   LEGENDAS ANTES E DEPOIS
+   ========================================== */
+
 .foto-item span {
     display: block;
-    color: #2c7771;
+
+    color: #2f6d67;
     font-family: 'Playfair Display SC', serif;
-    font-size: 16px;
-    font-weight: 600;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 1px;
+
     text-align: center;
+    text-transform: uppercase;
 }
 
-/* Imagens: proporção original, sem cortes */
+
+/* ==========================================
+   IMAGENS ANTES E DEPOIS
+   ========================================== */
+
 .foto-item img {
     display: block;
     width: 100%;
-    height: auto;
-    max-height: 280px;
+    height: 280px;
+
     object-fit: contain;
     object-position: center;
-    border-radius: 12px;
-    border: 1px solid #e5e0d5;
-    background-color: #f6f5e5;
+
+    border: none;
+    border-radius: 5px;
+
+    background-color: #d9ded2;
+
     box-sizing: border-box;
 }
-
 /* ==========================================
-   TELAS GRANDES: TRÊS CARDS POR LINHA
+   TELAS GRANDES
    ========================================== */
 
 @media (min-width: 1400px) {
+
     .grade-antes-depois {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 24px;
     }
 
     .card-antes-depois {
-        padding: 22px;
+        padding: 25px 22px;
     }
 
     .fotos-antes-depois {
@@ -116,11 +265,13 @@
     }
 }
 
+
 /* ==========================================
    TABLETS E NOTEBOOKS MENORES
    ========================================== */
 
 @media (min-width: 577px) and (max-width: 900px) {
+
     .grade-antes-depois {
         width: 94%;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -128,11 +279,15 @@
     }
 
     .card-antes-depois {
-        padding: 18px;
+        padding: 20px;
     }
 
     .card-antes-depois h2 {
-        font-size: 21px;
+        font-size: 20px;
+    }
+
+    .card-antes-depois .descricao-procedimento {
+        font-size: 16px;
     }
 
     .fotos-antes-depois {
@@ -144,31 +299,47 @@
     }
 }
 
+
 /* ==========================================
-   CELULARES: UM CARD POR LINHA
+   CELULARES
    ========================================== */
 
 @media (max-width: 576px) {
+
+    .perfil-foto-container {
+        margin: 25px auto 10px;
+    }
+
+    .perfil-foto-container .foto-perfil {
+        width: 120px;
+        height: 120px;
+    }
+
+    .nome-cliente-antes-depois {
+        font-size: 21px;
+    }
+
     .grade-antes-depois {
         width: 94%;
         margin: 22px auto;
+
         grid-template-columns: 1fr;
         gap: 20px;
     }
 
     .card-antes-depois {
         width: 100%;
-        padding: 16px;
-        border-radius: 14px;
+        padding: 18px 16px;
+        border-radius: 8px;
     }
 
     .card-antes-depois h2 {
-        font-size: 20px;
+        font-size: 19px;
     }
 
     .card-antes-depois .descricao-procedimento {
         margin-bottom: 18px;
-        font-size: 14px;
+        font-size: 16px;
     }
 
     .fotos-antes-depois {
@@ -178,21 +349,22 @@
 
     .foto-item img {
         max-height: 190px;
-        border-radius: 8px;
     }
 
     .foto-item span {
-        font-size: 14px;
+        font-size: 11px;
     }
 }
+
 
 /* ==========================================
    CELULARES MUITO ESTREITOS
    ========================================== */
 
 @media (max-width: 360px) {
+
     .card-antes-depois {
-        padding: 12px;
+        padding: 14px 12px;
     }
 
     .fotos-antes-depois {

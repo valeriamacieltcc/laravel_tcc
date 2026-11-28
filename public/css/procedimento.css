@@ -32,7 +32,67 @@ body{
     font-size: 14px;
     letter-spacing: 1px;
 }
+/* NAVBAR - VALÉRIA MACIEL */
 
+.vm-navbar {
+    background-color: #2f6d67;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+}
+
+.vm-navbar ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    margin: 0;
+    padding: 0;
+}
+
+.vm-navbar a {
+    text-decoration: none;
+    color: white;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+.vm-navbar .cart-icon {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    color: white;
+}
+
+.vm-navbar .cart-icon img {
+    width: 30px;
+    height: 30px;
+}
+/* FOTO DE PERFIL DA NAVBAR */
+
+.vm-navbar .foto-navbar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    border: 1px solid #d6c5a6;
+}
+
+.vm-navbar .iniciais-navbar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #d9ded2;
+    color: #2f6d67;
+    font-size: 13px;
+}
 .cart-icon{
     display:flex;
     align-items:center;
@@ -1637,4 +1697,175 @@ body > footer {
         font-size: 12px;
     }
 
+}
+/* =====================================================
+   PAGINAÇÃO - PROCEDIMENTOS
+   ===================================================== */
+
+.procedimento-page .paginacao {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 30px auto 70px;
+    padding-bottom: 20px;
+}
+
+.procedimento-page .paginacao nav {
+    display: flex;
+    justify-content: center;
+}
+
+.procedimento-page .paginacao nav > div:first-child {
+    display: none;
+}
+
+.procedimento-page .paginacao nav > div:last-child {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+
+.procedimento-page .paginacao a,
+.procedimento-page .paginacao span[aria-current="page"] > span,
+.procedimento-page .paginacao button {
+    min-width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 12px;
+    border: 1px solid #d6c5a6;
+    border-radius: 0;
+    background: transparent;
+    color: #2f6d67;
+    font-family: 'Playfair Display SC', serif;
+    font-size: 13px;
+    font-weight: 400;
+    text-decoration: none;
+    box-shadow: none;
+}
+
+.procedimento-page .paginacao span[aria-current="page"] > span {
+    background-color: #2f6d67;
+    color: white;
+    border-color: #2f6d67;
+}
+
+.procedimento-page .paginacao a:hover {
+    background-color: #d9ded2;
+}
+
+.procedimento-page .paginacao [aria-disabled="true"] {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+/* =====================================================
+   PAGINAÇÃO - PROCEDIMENTOS
+   ===================================================== */
+
+.paginacao {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    margin: 30px auto 70px !important;
+    padding-bottom: 20px;
+}
+
+.paginacao nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* PAGINAÇÃO BOOTSTRAP */
+
+.paginacao .pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+    padding: 0;
+}
+
+.paginacao .page-item {
+    margin: 0;
+}
+
+.paginacao .page-link {
+    min-width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 12px;
+
+    border: 1px solid #d6c5a6 !important;
+    border-radius: 0 !important;
+
+    background: transparent !important;
+    color: #2f6d67 !important;
+
+    font-family: 'Playfair Display SC', serif;
+    font-size: 13px;
+    font-weight: 400;
+
+    box-shadow: none !important;
+    text-decoration: none;
+}
+
+.paginacao .page-item.active .page-link {
+    background-color: #2f6d67 !important;
+    border-color: #2f6d67 !important;
+    color: #fff !important;
+}
+
+.paginacao .page-link:hover {
+    background-color: #d9ded2 !important;
+    color: #2f6d67 !important;
+}
+
+.paginacao .page-item.disabled .page-link {
+    opacity: 0.45;
+    background: transparent !important;
+}
+
+/* PAGINAÇÃO TAILWIND */
+
+.paginacao nav a,
+.paginacao nav span[aria-current="page"] > span,
+.paginacao nav span[aria-disabled="true"] > span {
+    min-width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 12px;
+
+    border: 1px solid #d6c5a6;
+    border-radius: 0;
+
+    background: transparent;
+    color: #2f6d67;
+
+    font-family: 'Playfair Display SC', serif;
+    font-size: 13px;
+    font-weight: 400;
+
+    box-shadow: none;
+    text-decoration: none;
+}
+
+.paginacao nav span[aria-current="page"] > span {
+    background-color: #2f6d67;
+    border-color: #2f6d67;
+    color: #fff;
+}
+
+.paginacao nav a:hover {
+    background-color: #d9ded2;
 }

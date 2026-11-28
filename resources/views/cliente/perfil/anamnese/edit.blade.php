@@ -1429,17 +1429,26 @@
             </section>
 
 
-            <div class="anamnese-actions">
+           <div class="anamnese-actions"
+     style="position: relative; z-index: 100; pointer-events: auto;">
 
-                <button type="submit" class="btn-salvar-ficha">
-                    SALVAR FICHA
-                </button>
+    <a
+        href="{{ route('cliente.perfil.show') }}"
+        class="btn-voltar-ficha"
+        style="position: relative; z-index: 101; pointer-events: auto;"
+    >
+        VOLTAR PARA O PERFIL
+    </a>
 
-            </div>
+    <a
+        href="{{ route('cliente.perfil.anamnese.edit') }}"
+        class="btn-salvar-ficha"
+        style="position: relative; z-index: 101; pointer-events: auto;"
+    >
+        ATUALIZAR FICHA
+    </a>
 
-        </form>
-
-    </div>
+</div>
 
     <script
     src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"

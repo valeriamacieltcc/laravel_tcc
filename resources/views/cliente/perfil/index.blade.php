@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
 
@@ -39,36 +40,21 @@
 
 </head>
 
-
 <body>
 
-
-{{-- =========================================================
-     HEADER
-     ========================================================= --}}
-
+{{-- HEADER --}}
 @include('_partials.header')
 
-
-{{-- =========================================================
-     MENSAGEM DE SUCESSO
-     ========================================================= --}}
-
+{{-- MENSAGEM DE SUCESSO --}}
 @if(session('sucesso'))
 
     <div class="mensagem-sucesso">
-
         {{ session('sucesso') }}
-
     </div>
 
 @endif
 
-
-{{-- =========================================================
-     ERROS DE VALIDAÇÃO
-     ========================================================= --}}
-
+{{-- ERROS DE VALIDAÇÃO --}}
 @if($errors->any())
 
     <div class="mensagem-erro">
@@ -76,38 +62,27 @@
         <strong>Verifique os seguintes campos:</strong>
 
         <ul>
-
             @foreach($errors->all() as $erro)
-
                 <li>{{ $erro }}</li>
-
             @endforeach
-
         </ul>
 
     </div>
 
 @endif
 
-
 <main class="perfil-container">
 
-
-    {{-- =====================================================
-         TOPO DO PERFIL
-         ===================================================== --}}
-
+    {{-- TOPO DO PERFIL --}}
     <section class="perfil-topo">
 
-
         {{-- FOTO --}}
-
         <div class="foto-perfil">
 
             @if($cliente->foto_perfil)
 
                 <img
-                    src="{{ asset('storage/' . $cliente->foto_perfil) }}"
+                    src="{{ $cliente->foto_perfil }}"
                     alt="{{ $user->name }}"
                 >
 
@@ -122,21 +97,14 @@
 
         </div>
 
-
         {{-- INFORMAÇÕES --}}
-
         <div class="info-perfil">
-
-
-            {{-- NOME --}}
 
             <h1>
                 {{ $user->name }}
             </h1>
 
-
             {{-- IDADE --}}
-
             @if($cliente->data_nascimento)
 
                 <h2>
@@ -145,9 +113,7 @@
 
             @endif
 
-
             {{-- BOTÃO EDITAR --}}
-
             <a
                 href="{{ route('cliente.perfil.edit') }}"
                 class="btn-editar"
@@ -155,9 +121,7 @@
                 Editar perfil
             </a>
 
-
             {{-- DADOS COMPLEMENTARES --}}
-
             <div class="dados-perfil-topo">
 
                 <div>
@@ -168,7 +132,6 @@
                     </span>
                 </div>
 
-
                 <div>
                     <strong>Telefone</strong>
 
@@ -177,7 +140,6 @@
                     </span>
                 </div>
 
-
                 <div>
                     <strong>CPF</strong>
 
@@ -185,7 +147,6 @@
                         {{ $cliente->cpf ?? 'Não informado' }}
                     </span>
                 </div>
-
 
                 <div class="endereco-perfil">
 
@@ -228,11 +189,8 @@
 
             </div>
 
-
             {{-- AÇÕES --}}
-
             <div class="acoes-perfil">
-
 
                 <a
                     href="{{ route('home.index') }}"
@@ -241,7 +199,6 @@
                     Voltar para Home
                 </a>
 
-
                 <a
                     href="{{ route('cliente.agendamentos.create') }}"
                     class="btn-acao"
@@ -249,14 +206,12 @@
                     Agendar procedimento
                 </a>
 
-
                 <a
                     href="{{ route('cliente.agendamentos.index') }}"
                     class="btn-acao"
                 >
                     Meus agendamentos
                 </a>
-
 
                 <form
                     action="{{ route('logout') }}"
@@ -275,138 +230,115 @@
 
                 </form>
 
-
             </div>
-
 
         </div>
 
     </section>
 
+    {{-- GALERIA ANTES E DEPOIS --}}
+    <section class="bloco-info">
 
+        <a
+            href="{{ route('cliente.perfil.antes-depois') }}"
+            class="titulo-bloco botao-anamnese"
+        >
+            Antes e Depois
+        </a>
 
-    {{-- =====================================================
-     GALERIA ANTES E DEPOIS
-     ===================================================== --}}
+        <div class="conteudo-bloco anamnese-resumo">
 
-     <section class="bloco-info">
+            <p>
+                Veja o histórico dos seus resultados de antes e depois.
+            </p>
 
-<a
-    href="{{ route('cliente.perfil.antes-depois') }}"
-    class="titulo-bloco botao-anamnese"
->
-    Antes e Depois
-</a>
-
-<div class="conteudo-bloco anamnese-resumo">
-
-    <p>
-        Veja o histórico dos seus resultados de antes e depois.
-    </p>
-
-</div>
-
-</section>
-<!-- HISTORICO -->
-{{-- =====================================================
-     HISTÓRICO DOS PROCEDIMENTOS
-     ===================================================== --}}
-     <section class="bloco-info">
-    <a href="{{ route('cliente.perfil.historico') }}"
-       class="titulo-bloco botao-anamnese">
-        Histórico dos Procedimentos
-    </a>
-
-    <div class="conteudo-bloco anamnese-resumo">
-        <p>
-            Acesse seu histórico para visualizar os procedimentos
-            que você já realizou.
-        </p>
-    </div>
-</section>
-
+        </div>
 
     </section>
 
-
-
-    {{-- =====================================================
-         FICHA DE ANAMNESE
-         ===================================================== --}}
-
+    {{-- HISTÓRICO DOS PROCEDIMENTOS --}}
     <section class="bloco-info">
 
+        <a
+            href="{{ route('cliente.perfil.historico') }}"
+            class="titulo-bloco botao-anamnese"
+        >
+            Histórico dos Procedimentos
+        </a>
 
-        {{-- ROTA EXATAMENTE COMO NO CÓDIGO DELA --}}
+        <div class="conteudo-bloco anamnese-resumo">
+
+            <p>
+                Acesse seu histórico para visualizar os procedimentos
+                que você já realizou.
+            </p>
+
+        </div>
+
+    </section>
+
+    {{-- FICHA DE ANAMNESE --}}
+    <section class="bloco-info">
 
         <a
-            href="{{ route('cliente.perfil.anamnese.index') }}"
+            href="{{ $cliente->anamnese
+                ? route('cliente.perfil.anamnese.edit')
+                : route('cliente.perfil.anamnese.index') }}"
             class="titulo-bloco botao-anamnese"
         >
             Ficha de Anamnese
         </a>
 
+        <div class="conteudo-bloco anamnese-resumo">
+
+            @if($cliente->anamnese)
+
+                <p>
+                    Sua ficha já está preenchida.
+                    Clique acima para consultar ou editar.
+                </p>
+
+            @else
+
+                <p>
+                    Você ainda não preencheu sua ficha de anamnese.
+                </p>
+
+            @endif
+
+        </div>
+
+    </section>
+
+    {{-- FAVORITOS --}}
+    <section class="bloco-info">
+
+        <a
+            href="{{ route('cliente.favoritos.index') }}"
+            class="titulo-bloco botao-anamnese"
+        >
+            Favoritos
+        </a>
 
         <div class="conteudo-bloco anamnese-resumo">
 
             <p>
-                Acesse sua ficha de anamnese para visualizar
-                ou preencher suas informações.
+                Acesse rapidamente os procedimentos
+                que você mais gostou!
             </p>
 
         </div>
 
-
     </section>
-
-
-
-    {{-- =====================================================
-         FAVORITOS
-         ===================================================== --}}
-
-         <section class="bloco-info">
-
-
-{{-- ROTA EXATAMENTE COMO NO CÓDIGO DELA --}}
-
-<a
-    href="{{ route('cliente.favoritos.index') }}"
-    class="titulo-bloco botao-anamnese"
->
-    favoritos
-</a>
-
-
-<div class="conteudo-bloco anamnese-resumo">
-
-    <p>
-    Acesse rapidamente os procedimentos
-     que você mais gostou!
-    </p>
-
-</div>
-
-
-</section>
-
 
 </main>
 
-
-
-{{-- =========================================================
-     FOOTER
-     ========================================================= --}}
-
+{{-- FOOTER --}}
 @include('_partials.footer')
-
 
 <script
     src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
 ></script>
 
-
 </body>
-
 </html>

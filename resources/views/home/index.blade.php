@@ -26,34 +26,63 @@
 
     <main class="home-container">
 
-        <!-- BANNER -->
-        <section class="hero">
+       <!-- BANNER -->
+<section class="hero">
 
-            <div id="carouselExampleAutoplaying"
-                 class="carousel slide"
-                 data-bs-ride="carousel">
+    <div id="carouselExampleAutoplaying"
+         class="carousel slide"
+         data-bs-ride="carousel"
+         data-bs-interval="4000">
 
-                <div class="carousel-inner">
+        <div class="carousel-inner">
 
-                    <div class="carousel-item active">
-                    <img src="{{ $home->banner_1 }}"
-     class="d-block w-100"
-     alt="Banner 1">
-                    </div>
+            <div class="carousel-item active">
+                <img src="{{ asset($home->banner_1) }}"
+                     class="d-block w-100"
+                     alt="Banner 1">
+            </div>
 
-                    <div class="carousel-item">
-                    <img src="{{ $home->banner_2 }}"
-     class="d-block w-100"
-     alt="Banner 2">
-                    </div>
+            <div class="carousel-item">
+                <img src="{{ asset($home->banner_2) }}"
+                     class="d-block w-100"
+                     alt="Banner 2">
+            </div>
 
-                    <div class="carousel-item">
-                    <img src="{{ $home->banner_3 }}"
-     class="d-block w-100"
-     alt="Banner 3">
-                    </div>
+            <div class="carousel-item">
+                <img src="{{ asset($home->banner_3) }}"
+                     class="d-block w-100"
+                     alt="Banner 3">
+            </div>
 
-                </div>
+        </div>
+
+        <!-- BOTÃO ANTERIOR -->
+        <button class="carousel-control-prev"
+                type="button"
+                data-bs-target="#carouselExampleAutoplaying"
+                data-bs-slide="prev">
+
+            <span class="carousel-control-prev-icon"
+                  aria-hidden="true"></span>
+
+            <span class="visually-hidden">Anterior</span>
+        </button>
+
+        <!-- BOTÃO PRÓXIMO -->
+        <button class="carousel-control-next"
+                type="button"
+                data-bs-target="#carouselExampleAutoplaying"
+                data-bs-slide="next">
+
+            <span class="carousel-control-next-icon"
+                  aria-hidden="true"></span>
+
+            <span class="visually-hidden">Próximo</span>
+        </button>
+
+    </div>
+
+</section>
 
                 <button class="carousel-control-prev"
                         type="button"
@@ -137,7 +166,7 @@
     @include('_partials.footer')
 
     <!-- JS BOOTSTRAP -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 

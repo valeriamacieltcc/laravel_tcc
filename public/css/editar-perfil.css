@@ -1,0 +1,52 @@
+
+/* =========================================================
+   FICHA DE ANAMNESE - EDITAR PERFIL
+   ========================================================= */
+
+.editar-perfil-page section.bloco-info.anamnese-perfil {
+    margin-top: 20px !important;
+    margin-bottom: 20px !important;
+    padding: 0 !important;
+    min-height: auto !important;
+    height: auto !important;
+}
+
+.editar-perfil-page .anamnese-perfil .titulo-bloco {
+    margin: 0 !important;
+    padding: 12px 20px !important;
+}
+
+.editar-perfil-page .anamnese-perfil .conteudo-bloco {
+    margin: 0 !important;
+    padding: 15px 20px !important;
+    min-height: auto !important;
+    height: auto !important;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.editar-perfil-page .anamnese-perfil .conteudo-bloco p {
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1.5;
+}
+
+.editar-perfil-page .anamnese-perfil .btn-anamnese {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 45px;
+    margin: 0 !important;
+    padding: 10px 22px;
+    background-color: #7d958d;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.editar-perfil-page .anamnese-perfil .btn-anamnese:hover {
+    background-color: #2f6d67;
+    color: #fff;
+}

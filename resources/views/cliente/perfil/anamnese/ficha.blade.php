@@ -1,138 +1,66 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Anamnese</title>
 
     <!-- GOOGLE FONTS -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=Parisienne&family=Playfair+Display+SC:wght@400;500;600&display=swap"
-        rel="stylesheet"
-    >
+    <link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Playfair+Display+SC:wght@400;500;600&display=swap" rel="stylesheet">
 
     <!-- BOOTSTRAP -->
-    <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
-        rel="stylesheet"
-    >
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <!-- CSS DO PERFIL -->
-    <link
-        rel="stylesheet"
-        href="{{ asset('css/home.css') }}"
-    >
-
-
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ asset('css/home.css') }}">
 </head>
-
 
 <body>
 
 @include('_partials.header')
 
-
 <main class="anamnese-page">
-
     <div class="anamnese-container">
 
-
         {{-- CABEÇALHO --}}
-
         <div class="anamnese-header">
-
-            <span class="anamnese-subtitle">
-                CUIDADOS E AVALIAÇÃO
-            </span>
-
-            <h1>
-                Ficha de Anamnese
-            </h1>
-
+            <span class="anamnese-subtitle">CUIDADOS E AVALIAÇÃO</span>
+            <h1>Ficha de Anamnese</h1>
         </div>
 
-
-        {{-- ===================================================== --}}
         {{-- SE NÃO EXISTIR FICHA --}}
-        {{-- ===================================================== --}}
-
         @if(!$anamnese)
 
             <div class="anamnese-alert">
+                <p>Sua ficha de anamnese ainda não foi preenchida.</p>
 
-                <p>
-                    Sua ficha de anamnese ainda não foi preenchida.
-                </p>
-
-                <a
-                    href="{{ route('cliente.perfil.anamnese.edit') }}"
-                    class="btn-salvar-ficha"
-                >
+                <a href="{{ route('cliente.perfil.anamnese.edit') }}" class="btn-salvar-ficha">
                     PREENCHER FICHA
                 </a>
-
             </div>
 
-
         @else
-        <div class="paginacao-anamnese">
 
-<button
-    type="button"
-    class="pagina-btn ativo"
-    id="btn-pagina-1"
-    onclick="trocarPaginaAnamnese(1)"
->
-    1
-</button>
+            {{-- PAGINAÇÃO --}}
+            <div class="paginacao-anamnese">
 
-<button
-    type="button"
-    class="pagina-btn"
-    id="btn-pagina-2"
-    onclick="trocarPaginaAnamnese(2)"
->
-    2
-</button>
+                @for($pagina = 1; $pagina <= 5; $pagina++)
+                    <button
+                        type="button"
+                        class="pagina-btn {{ $pagina === 1 ? 'ativo' : '' }}"
+                        id="btn-pagina-{{ $pagina }}"
+                        onclick="trocarPaginaAnamnese({{ $pagina }})"
+                    >
+                        {{ $pagina }}
+                    </button>
+                @endfor
 
-<button
-    type="button"
-    class="pagina-btn"
-    id="btn-pagina-3"
-    onclick="trocarPaginaAnamnese(3)"
->
-    3
-</button>
-
-<button
-    type="button"
-    class="pagina-btn"
-    id="btn-pagina-4"
-    onclick="trocarPaginaAnamnese(4)"
->
-    4
-</button>
-
-<button
-    type="button"
-    class="pagina-btn"
-    id="btn-pagina-5"
-    onclick="trocarPaginaAnamnese(5)"
->
-    5
-</button>
-
-</div>
+            </div>
 
             {{-- ===================================================== --}}
             {{-- 01 - DADOS PESSOAIS --}}
@@ -141,16 +69,12 @@
             <section class="anamnese-section pagina-anamnese ativa" data-pagina="1">
 
                 <div class="section-title">
-
                     <span>01</span>
-
                     <div>
                         <small>INFORMAÇÕES</small>
                         <h2>Dados Pessoais</h2>
                     </div>
-
                 </div>
-
 
                 <div class="form-grid">
 
@@ -161,13 +85,7 @@
 
                     <div class="form-group">
                         <strong>Data de Nascimento</strong>
-
-                        <p>
-                            {{ $anamnese->data_nascimento
-                                ? $anamnese->data_nascimento->format('d/m/Y')
-                                : 'Não informado'
-                            }}
-                        </p>
+                        <p>{{ $anamnese->data_nascimento ? $anamnese->data_nascimento->format('d/m/Y') : 'Não informado' }}</p>
                     </div>
 
                     <div class="form-group">
@@ -276,176 +194,75 @@
                     </div>
 
                 </div>
-
             </section>
 
-
             {{-- ===================================================== --}}
-            {{-- 02 - HISTÓRICO DE SAÚDE --}}
+            {{-- 02 - HISTÓRICO --}}
             {{-- ===================================================== --}}
 
             <section class="anamnese-section pagina-anamnese" data-pagina="2">
 
                 <div class="section-title">
-
                     <span>02</span>
-
                     <div>
                         <small>SAÚDE</small>
                         <h2>Histórico</h2>
                     </div>
-
                 </div>
 
-
                 @php
-
                     $historico = [
-
-                        'tratamento_estetico' =>
-                            'Já realizou tratamento estético?',
-
-                        'tratamento_medico' =>
-                            'Está realizando tratamento médico?',
-
-                        'medicamentos' =>
-                            'Utiliza medicamentos?',
-
-                        'alergias' =>
-                            'Possui alergias?',
-
-                        'gestante' =>
-                            'Está gestante?',
-
-                        'amamentando' =>
-                            'Está amamentando?',
-
-                        'diabetes' =>
-                            'Possui diabetes?',
-
-                        'hipertensao' =>
-                            'Possui hipertensão?',
-
-                        'cardiaco' =>
-                            'Possui problemas cardíacos?',
-
-                        'circulacao' =>
-                            'Possui problemas de circulação?',
-
-                        'marcapasso' =>
-                            'Possui marcapasso?',
-
-                        'epilepsia' =>
-                            'Possui epilepsia?',
-
-                        'hormonais' =>
-                            'Possui alterações hormonais?',
-
-                        'tabagista' =>
-                            'É tabagista?',
-
-                        'alcool' =>
-                            'Consome bebida alcoólica?',
-
-                        'muito_tempo_sentada' =>
-                            'Costuma permanecer muito tempo sentada?',
-
-                        'antecedentes_cirurgicos' =>
-                            'Possui antecedentes cirúrgicos?',
-
-                        'tratamento_estetico_anterior' =>
-                            'Já realizou tratamento estético anteriormente?',
-
-                        'antecedentes_alergicos' =>
-                            'Possui antecedentes alérgicos?',
-
-                        'funcionamento_intestinal_regular' =>
-                            'Funcionamento intestinal regular?',
-
-                        'pratica_esportes' =>
-                            'Pratica esportes?',
-
-                        'fumante' =>
-                            'É fumante?',
-
-                        'alimentacao_balanceada' =>
-                            'Possui alimentação balanceada?',
-
-                        'agua_8_copos' =>
-                            'Consome aproximadamente 8 copos de água por dia?',
-
-                        'gestante_corporal' =>
-                            'Está gestante?',
-
-                        'filhos' =>
-                            'Possui filhos?',
-
-                        'problema_ortopedico' =>
-                            'Possui problema ortopédico?',
-
-                        'faz_tratamento_medico' =>
-                            'Faz tratamento médico?',
-
-                        'acidos_na_pele' =>
-                            'Utiliza ácidos na pele?',
-
-                        'tratamento_ortomolecular' =>
-                            'Faz tratamento ortomolecular?',
-
-                        'cuidados_diarios' =>
-                            'Realiza cuidados diários com a pele?',
-
-                        'portador_marcapasso' =>
-                            'É portador de marcapasso?',
-
-                        'presenca_metais' =>
-                            'Possui metais no corpo?',
-
-                        'antecedentes_oncologicos' =>
-                            'Possui antecedentes oncológicos?',
-
-                        'cirurgia_fratura_recente' =>
-                            'Possui cirurgia ou fratura recente?',
-
-                        'ciclo_menstrual_regular' =>
-                            'Ciclo menstrual regular?',
-
-                        'metodo_anticoncepcional' =>
-                            'Utiliza método anticoncepcional?',
-
-                        'varizes' =>
-                            'Possui varizes?',
-
-                        'lesoes' =>
-                            'Possui lesões?',
-
-                        'hipertensao_corporal' =>
-                            'Possui hipertensão?',
-
-                        'hipotensao' =>
-                            'Possui hipotensão?',
-
-                        'diabetes_corporal' =>
-                            'Possui diabetes?',
-
-                        'epilepsia_corporal' =>
-                            'Possui epilepsia?',
-
+                        'tratamento_estetico' => 'Já realizou tratamento estético?',
+                        'tratamento_medico' => 'Está realizando tratamento médico?',
+                        'medicamentos' => 'Utiliza medicamentos?',
+                        'alergias' => 'Possui alergias?',
+                        'gestante' => 'Está gestante?',
+                        'amamentando' => 'Está amamentando?',
+                        'diabetes' => 'Possui diabetes?',
+                        'hipertensao' => 'Possui hipertensão?',
+                        'cardiaco' => 'Possui problemas cardíacos?',
+                        'circulacao' => 'Possui problemas de circulação?',
+                        'marcapasso' => 'Possui marcapasso?',
+                        'epilepsia' => 'Possui epilepsia?',
+                        'hormonais' => 'Possui alterações hormonais?',
+                        'tabagista' => 'É tabagista?',
+                        'alcool' => 'Consome bebida alcoólica?',
+                        'muito_tempo_sentada' => 'Costuma permanecer muito tempo sentada?',
+                        'antecedentes_cirurgicos' => 'Possui antecedentes cirúrgicos?',
+                        'tratamento_estetico_anterior' => 'Já realizou tratamento estético anteriormente?',
+                        'antecedentes_alergicos' => 'Possui antecedentes alérgicos?',
+                        'funcionamento_intestinal_regular' => 'Funcionamento intestinal regular?',
+                        'pratica_esportes' => 'Pratica esportes?',
+                        'fumante' => 'É fumante?',
+                        'alimentacao_balanceada' => 'Possui alimentação balanceada?',
+                        'agua_8_copos' => 'Consome aproximadamente 8 copos de água por dia?',
+                        'gestante_corporal' => 'Está gestante?',
+                        'filhos' => 'Possui filhos?',
+                        'problema_ortopedico' => 'Possui problema ortopédico?',
+                        'faz_tratamento_medico' => 'Faz tratamento médico?',
+                        'acidos_na_pele' => 'Utiliza ácidos na pele?',
+                        'tratamento_ortomolecular' => 'Faz tratamento ortomolecular?',
+                        'cuidados_diarios' => 'Realiza cuidados diários com a pele?',
+                        'portador_marcapasso' => 'É portador de marcapasso?',
+                        'presenca_metais' => 'Possui metais no corpo?',
+                        'antecedentes_oncologicos' => 'Possui antecedentes oncológicos?',
+                        'cirurgia_fratura_recente' => 'Possui cirurgia ou fratura recente?',
+                        'ciclo_menstrual_regular' => 'Ciclo menstrual regular?',
+                        'metodo_anticoncepcional' => 'Utiliza método anticoncepcional?',
+                        'varizes' => 'Possui varizes?',
+                        'lesoes' => 'Possui lesões?',
+                        'hipertensao_corporal' => 'Possui hipertensão?',
+                        'hipotensao' => 'Possui hipotensão?',
+                        'diabetes_corporal' => 'Possui diabetes?',
+                        'epilepsia_corporal' => 'Possui epilepsia?',
                     ];
-
                 @endphp
-
 
                 <div class="form-grid">
 
                     @foreach($historico as $campo => $pergunta)
-
                         <div class="form-group">
-
-                            <strong>
-                                {{ $pergunta }}
-                            </strong>
-
+                            <strong>{{ $pergunta }}</strong>
                             <p>
                                 @if($anamnese->$campo === 'sim')
                                     Sim
@@ -455,13 +272,10 @@
                                     Não informado
                                 @endif
                             </p>
-
                         </div>
-
                     @endforeach
 
                 </div>
-
 
                 <div class="form-group">
                     <strong>Antecedentes cirúrgicos - Quais?</strong>
@@ -565,7 +379,6 @@
 
             </section>
 
-
             {{-- ===================================================== --}}
             {{-- 03 - AVALIAÇÃO DA PELE --}}
             {{-- ===================================================== --}}
@@ -573,16 +386,12 @@
             <section class="anamnese-section pagina-anamnese" data-pagina="3">
 
                 <div class="section-title">
-
                     <span>03</span>
-
                     <div>
                         <small>AVALIAÇÃO</small>
                         <h2>Avaliação da Pele</h2>
                     </div>
-
                 </div>
-
 
                 <div class="form-grid">
 
@@ -608,11 +417,8 @@
 
                 </div>
 
-
                 @php
-
                     $pele = [
-
                         'acne' => 'Acne',
                         'manchas' => 'Manchas',
                         'melasma' => 'Melasma',
@@ -621,20 +427,17 @@
                         'flacidez' => 'Flacidez',
                         'rosacea' => 'Rosácea',
                         'sensibilidade' => 'Sensibilidade',
-
                         'acromia' => 'Acromia',
                         'cloasma' => 'Cloasma',
                         'efelides' => 'Efélides',
                         'hipercromia' => 'Hipercromia',
                         'hipocromia' => 'Hipocromia',
-
                         'angioma' => 'Angioma',
                         'cianose' => 'Cianose',
                         'eritema' => 'Eritema',
                         'hematoma' => 'Hematoma',
                         'petequias' => 'Petéquias',
                         'telangectasias' => 'Telangectasias',
-
                         'ceratose' => 'Ceratose',
                         'nodulos' => 'Nódulos',
                         'papulas' => 'Pápulas',
@@ -642,70 +445,44 @@
                         'verrugas' => 'Verrugas',
                         'milium' => 'Milium',
                         'necrose' => 'Necrose',
-
                         'bolha' => 'Bolha',
                         'pustula' => 'Pústula',
                         'vesicula' => 'Vesícula',
-
                         'crosta' => 'Crosta',
                         'escara' => 'Escara',
                         'escoriacao' => 'Escoriação',
                         'fissura' => 'Fissura',
                         'fistula' => 'Fístula',
                         'ulceracao' => 'Ulceração',
-
                         'atrofia' => 'Atrofia',
                         'cicatriz' => 'Cicatriz',
                         'hipertricose' => 'Hipertricose',
                         'hirsutismo' => 'Hirsutismo',
-
                         'eczema' => 'Eczema',
                         'hiperqueratose' => 'Hiperqueratose',
                         'psoriase' => 'Psoríase',
-
                     ];
-
                 @endphp
-
 
                 <div class="form-grid">
 
                     @foreach($pele as $campo => $nome)
-
                         <div class="form-group">
-
-                            <strong>
-                                {{ $nome }}
-                            </strong>
-
+                            <strong>{{ $nome }}</strong>
                             <p>
-                                {{ $anamnese->$campo === 'sim'
-                                    ? 'Sim'
-                                    : 'Não'
-                                }}
+                                {{ $anamnese->$campo === 'sim' ? 'Sim' : 'Não' }}
                             </p>
-
                         </div>
-
                     @endforeach
 
                 </div>
 
-
                 <div class="form-group full-width">
-
-                    <strong>
-                        Relatório da Pele
-                    </strong>
-
-                    <p>
-                        {{ $anamnese->relatorio_pele ?: 'Não informado' }}
-                    </p>
-
+                    <strong>Relatório da Pele</strong>
+                    <p>{{ $anamnese->relatorio_pele ?: 'Não informado' }}</p>
                 </div>
 
             </section>
-
 
             {{-- ===================================================== --}}
             {{-- 04 - DESIGN DE SOBRANCELHAS --}}
@@ -714,16 +491,12 @@
             <section class="anamnese-section pagina-anamnese" data-pagina="4">
 
                 <div class="section-title">
-
                     <span>04</span>
-
                     <div>
                         <small>DESIGN</small>
                         <h2>Design de Sobrancelhas</h2>
                     </div>
-
                 </div>
-
 
                 <div class="form-grid">
 
@@ -794,49 +567,33 @@
 
                 </div>
 
-
                 <div class="form-group full-width">
-
-                    <strong>
-                        Observações do Design
-                    </strong>
-
-                    <p>
-                        {{ $anamnese->dicas_sobrancelhas ?: 'Não informado' }}
-                    </p>
-
+                    <strong>Observações do Design</strong>
+                    <p>{{ $anamnese->dicas_sobrancelhas ?: 'Não informado' }}</p>
                 </div>
 
             </section>
 
-
             {{-- ===================================================== --}}
-            {{-- 05 - TERMO --}}
+            {{-- 05 - TERMO DE RESPONSABILIDADE --}}
             {{-- ===================================================== --}}
 
             <section class="anamnese-section termo-section pagina-anamnese" data-pagina="5">
 
                 <div class="section-title">
-
                     <span>05</span>
-
                     <div>
                         <small>FINALIZAÇÃO</small>
                         <h2>Termo de Responsabilidade</h2>
                     </div>
-
                 </div>
 
-
                 <div class="termo-texto">
-
                     <p>
                         Declaro que todas as informações fornecidas nesta ficha
                         de anamnese são verdadeiras e completas.
                     </p>
-
                 </div>
-
 
                 <div class="form-grid">
 
@@ -872,7 +629,6 @@
 
                     <div class="form-group">
                         <strong>Data da Avaliação</strong>
-
                         <p>
                             {{ $anamnese->data_avaliacao
                                 ? $anamnese->data_avaliacao->format('d/m/Y')
@@ -883,15 +639,9 @@
 
                     <div class="form-group">
                         <strong>Valor do Tratamento</strong>
-
                         <p>
                             {{ $anamnese->valor_tratamento
-                                ? 'R$ ' . number_format(
-                                    $anamnese->valor_tratamento,
-                                    2,
-                                    ',',
-                                    '.'
-                                )
+                                ? 'R$ ' . number_format($anamnese->valor_tratamento, 2, ',', '.')
                                 : 'Não informado'
                             }}
                         </p>
@@ -914,77 +664,45 @@
 
                 </div>
 
-
                 <div class="form-group full-width">
-
                     <strong>Objetivo do Tratamento</strong>
-
-                    <p>
-                        {{ $anamnese->objetivo_tratamento ?: 'Não informado' }}
-                    </p>
-
+                    <p>{{ $anamnese->objetivo_tratamento ?: 'Não informado' }}</p>
                 </div>
 
-
                 <div class="form-group full-width">
-
                     <strong>Tratamento Proposto</strong>
-
-                    <p>
-                        {{ $anamnese->tratamento_proposto ?: 'Não informado' }}
-                    </p>
-
+                    <p>{{ $anamnese->tratamento_proposto ?: 'Não informado' }}</p>
                 </div>
 
-
                 <div class="form-group full-width">
-
                     <strong>Homecare</strong>
-
-                    <p>
-                        {{ $anamnese->homecare ?: 'Não informado' }}
-                    </p>
-
+                    <p>{{ $anamnese->homecare ?: 'Não informado' }}</p>
                 </div>
 
             </section>
 
-
-            {{-- BOTÕES --}}
-
+            {{-- BOTÕES FINAIS: APENAS UMA VEZ --}}
             <div class="anamnese-actions">
 
-                <a
-                    href="{{ route('cliente.perfil.show') }}"
-                    class="btn-voltar-ficha"
-                >
+                <a href="{{ route('cliente.perfil.show') }}" class="btn-voltar-ficha">
                     VOLTAR PARA O PERFIL
                 </a>
 
-                <a
-                    href="{{ route('cliente.perfil.anamnese.edit') }}"
-                    class="btn-salvar-ficha"
-                >
+                <a href="{{ route('cliente.perfil.anamnese.edit') }}" class="btn-salvar-ficha">
                     ATUALIZAR FICHA
                 </a>
 
             </div>
 
-
         @endif
 
     </div>
-
 </main>
-
 
 @include('_partials.footer')
 
-
-<script
-    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
-></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
 <script src="{{ asset('js/anamnese.js') }}"></script>
-</body>
 
+</body>
 </html>

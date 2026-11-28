@@ -74,7 +74,7 @@ class ClienteDemonstracaoSeeder extends Seeder
                 'bairro' => 'Centro',
                 'cidade' => 'Tatuí',
                 'estado' => 'SP',
-                'foto_perfil' => null,
+                'foto_perfil' => 'https://i.pinimg.com/736x/03/32/9e/03329e82c55190e798fabd993b75843d.jpg',
             ]
         );
     }
@@ -260,7 +260,7 @@ class ClienteDemonstracaoSeeder extends Seeder
         );
     }
 
-    /*
+         /*
     |--------------------------------------------------------------------------
     | FOTOS DE ACOMPANHAMENTO
     |--------------------------------------------------------------------------
@@ -268,41 +268,43 @@ class ClienteDemonstracaoSeeder extends Seeder
 
     private function criarFotos(Cliente $cliente): void
     {
-        $fotos = [
+        FotoAcompanhamento::updateOrCreate(
             [
+                'cliente_id' => $cliente->id,
+                'procedimento' => 'Hidratação & Escova',
+                'data' => '2026-02-20',
+            ],
+            [
+                'foto_antes' => 'https://i.pinimg.com/736x/09/4e/8b/094e8bf6f76a2cb941e31eab50ca1e6e.jpg',
+                'foto_depois' => 'https://i.pinimg.com/736x/96/c6/40/96c640790bb92ad22b1d08051ef59035.jpg',
+                'observacao' => 'Resultado após o procedimento.',
+            ]
+        );
+
+        FotoAcompanhamento::updateOrCreate(
+            [
+                'cliente_id' => $cliente->id,
+                'procedimento' => 'Design de Sobrancelhas',
+                'data' => '2026-02-10',
+            ],
+            [
+                'foto_antes' => 'https://i.pinimg.com/736x/93/09/24/930924b6837bcb2edd224312a45d6b22.jpg',
+                'foto_depois' => 'https://i.pinimg.com/736x/4c/33/33/4c333377c5109b3ff2436e6e05da5b24.jpg',
+                'observacao' => 'Evolução do procedimento.',
+            ]
+        );
+
+        FotoAcompanhamento::updateOrCreate(
+            [
+                'cliente_id' => $cliente->id,
                 'procedimento' => 'Limpeza de Pele',
-                'foto_antes' => 'imagem/antes1.jpg',
-                'data' => '2026-08-15',
-                'observacao' => 'Registro inicial fictício para demonstração.',
+                'data' => '2026-01-15',
             ],
             [
-                'procedimento' => 'Hidratação Capilar',
-                'foto_antes' => 'imagem/antes2.jpg',
-                'data' => '2026-09-20',
-                'observacao' => 'Registro de acompanhamento fictício.',
-            ],
-            [
-                'procedimento' => 'Massagem Relaxante',
-                'foto_antes' => 'imagem/antes3.jpg',
-                'data' => '2026-10-25',
-                'observacao' => 'Registro de acompanhamento fictício.',
-            ],
-        ];
-
-        foreach ($fotos as $foto) {
-
-            FotoAcompanhamento::firstOrCreate(
-                [
-                    'cliente_id' => $cliente->id,
-                    'procedimento' => $foto['procedimento'],
-                    'data' => $foto['data'],
-                    'foto_antes' => $foto['foto_antes'],
-                ],
-                [
-                    'foto_depois' => null,
-                    'observacao' => $foto['observacao'],
-                ]
-            );
-        }
+                'foto_antes' => 'https://i.pinimg.com/736x/f5/f7/65/f5f7655f5150e015bc903d4c137427df.jpg',
+                'foto_depois' => 'https://i.pinimg.com/736x/dc/ae/ab/dcaeab9e661f5eec81a46984d5844e93.jpg',
+                'observacao' => 'Resultado após o procedimento.',
+            ]
+        );
     }
 }

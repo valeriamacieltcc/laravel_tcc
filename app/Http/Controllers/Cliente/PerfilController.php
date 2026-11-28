@@ -26,15 +26,21 @@ class PerfilController extends Controller
     }
     
 
-public function edit()
+
+    public function edit(){
 {
     $user = Auth::user();
+
     $cliente = $user->cliente;
+
+    // Carrega a ficha de anamnese do cliente
+    $cliente->load('anamnese');
 
     return view(
         'cliente.perfil.edit',
         compact('user', 'cliente')
     );
+}
 }
     public function update(Request $request)
     {

@@ -34,22 +34,23 @@
         rel="stylesheet"
     >
 
-    <link
-        rel="stylesheet"
-        href="{{ asset('css/procedimento.css') }}"
-    >
-    
-    <link
-        rel="stylesheet"
-        href="{{ asset('css/style.css') }}"
-    >
+ <link
+    rel="stylesheet"
+    href="{{ asset('css/style.css') }}"
+>
+
+<link
+    rel="stylesheet"
+    href="{{ asset('css/procedimento.css') }}"
+>
 </head>
 
    
 
 
 <body>
-   @include('_partials.header')
+ @include('_partials.header')
+
 
 
 <!-- TOPO -->
