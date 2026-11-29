@@ -50,3 +50,122 @@
     background-color: #2f6d67;
     color: #fff;
 }
+
+
+/* =========================================================
+   FICHA DE ANAMNESE
+   PADRONIZAÇÃO VISUAL COM EDITAR MEUS DADOS
+   ========================================================= */
+
+/* CARD PRINCIPAL DA FICHA */
+.perfil-container > section.bloco-info.anamnese-perfil:nth-of-type(3) {
+    width: 100% !important;
+    margin-top: 25px !important;
+    margin-bottom: 25px !important;
+    padding: 20px 15px !important;
+
+    background-color: #d9ded2 !important;
+    border: none !important;
+    border-radius: 6px !important;
+
+    box-sizing: border-box;
+    height: auto !important;
+    min-height: 0 !important;
+}
+
+/* TÍTULO */
+.perfil-container > section.bloco-info.anamnese-perfil:nth-of-type(3) > .titulo-bloco {
+    margin: 0 0 20px !important;
+    padding: 0 0 15px !important;
+
+    color: #3e746d !important;
+    font-family: "Playfair Display SC", serif !important;
+    font-size: 24px !important;
+    font-weight: 400 !important;
+    letter-spacing: 1px;
+
+    border-bottom: 1px solid rgba(47, 109, 103, .15);
+}
+
+/* ÁREA INTERNA */
+.perfil-container > section.bloco-info.anamnese-perfil:nth-of-type(3) .form-perfil-actions {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 5px 0 0 !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    gap: 18px !important;
+
+    border: none !important;
+    box-sizing: border-box;
+}
+
+/* TEXTO INFORMATIVO */
+.perfil-container > section.bloco-info.anamnese-perfil:nth-of-type(3) .form-perfil-actions p {
+    margin: 0 !important;
+    padding: 0 !important;
+
+    color: #414744 !important;
+    font-family: "Playfair Display SC", serif !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    line-height: 1.7 !important;
+}
+
+/* BOTÃO */
+.perfil-container > section.bloco-info.anamnese-perfil:nth-of-type(3) .form-perfil-actions .btn-acao {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    min-width: 190px !important;
+    min-height: 45px !important;
+    margin: 0 !important;
+    padding: 12px 25px !important;
+
+    background-color: #7d958d !important;
+    color: #ffffff !important;
+
+    border: none !important;
+    border-radius: 0 !important;
+
+    font-family: "Playfair Display SC", serif !important;
+    font-size: 11px !important;
+    font-weight: 400 !important;
+    letter-spacing: 1px !important;
+    text-decoration: none !important;
+    text-transform: uppercase;
+
+    cursor: pointer;
+    transition: background-color .25s ease, transform .2s ease;
+}
+
+/* HOVER DO BOTÃO */
+.perfil-container > section.bloco-info.anamnese-perfil:nth-of-type(3) .form-perfil-actions .btn-acao:hover {
+    background-color: #2f6d67 !important;
+    color: #ffffff !important;
+    transform: translateY(-2px);
+}
+
+/* RESPONSIVO */
+@media (max-width: 768px) {
+    .perfil-container > section.bloco-info.anamnese-perfil:nth-of-type(3) {
+        padding: 18px 15px !important;
+    }
+
+    .perfil-container > section.bloco-info.anamnese-perfil:nth-of-type(3) > .titulo-bloco {
+        font-size: 21px !important;
+    }
+
+    .perfil-container > section.bloco-info.anamnese-perfil:nth-of-type(3) .form-perfil-actions .btn-acao {
+        width: 100% !important;
+    }
+}
+/* Botão da Ficha de Anamnese alinhado à direita */
+.perfil-container > section.bloco-info.anamnese-perfil:nth-of-type(3)
+.form-perfil-actions .btn-acao {
+    align-self: flex-end !important;
+}
