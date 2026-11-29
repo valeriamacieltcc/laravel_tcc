@@ -143,55 +143,51 @@
             </a>
 
 
-            {{-- AÇÕES DO CARD --}}
-            <div class="card-body pt-0">
+           {{-- AÇÕES DO CARD --}}
+<div class="card-body pt-0">
 
-                <div class="d-flex align-items-center gap-3">
+    <div class="blog-acoes">
 
-                    {{-- CURTIDAS --}}
-                    @auth
+        {{-- CURTIDAS --}}
+        @auth
 
-                        @php
-                            $curtiu = $post->curtidas()
-                                ->where('user_id', auth()->id())
-                                ->exists();
-                        @endphp
+            @php
+                $curtiu = $post->curtidas()
+                    ->where('user_id', auth()->id())
+                    ->exists();
+            @endphp
 
-                        <form
-                            action="{{ route('cliente.blog.curtir', $post->id) }}"
-                            method="POST"
-                        >
+            <form
+                action="{{ route('cliente.blog.curtir', $post->id) }}"
+                method="POST"
+            >
+                @csrf
 
-                            @csrf
+                <button type="submit" class="blog-botao">
+                    {{ $curtiu ? '♥ Curtido' : '♡ Curtir' }}
+                </button>
 
-                            <button
-                                type="submit"
-                                class="btn btn-sm {{ $curtiu ? 'btn-danger' : 'btn-outline-danger' }}"
-                            >
-                                {{ $curtiu ? '❤️ Curtido' : '♡ Curtir' }}
-                                {{ $post->curtidas_count }}
-                            </button>
+            </form>
 
-                        </form>
+        @else
 
-                    @else
+           <span class="blog-curtidas">
+    ♡ Curtir
+</span>
 
-                        <span>
-                            ❤️ {{ $post->curtidas_count }}
-                        </span>
+        @endauth
 
-                    @endauth
+        {{-- VER MAIS --}}
+        <a
+            href="{{ route('blog.show', $post->id) }}"
+            class="blog-botao"
+        >
+            Ver mais
+        </a>
 
+    </div>
 
-                    {{-- COMENTÁRIOS --}}
-
-                    <span>
-                        💬 {{ $post->comentarios->count() }}
-                    </span>
-
-                </div>
-
-            </div>
+</div>
 
         </div>
 

@@ -1,353 +1,495 @@
 
-/* =========================================================
-   AVALIAÇÃO DE PROCEDIMENTO
+/* =====================================================
    VALÉRIA MACIEL ESTÉTICA
-   ========================================================= */
+   PÁGINA INDIVIDUAL DA POSTAGEM
+   ===================================================== */
 
-   .pagina-avaliacao {
+
+/* =====================================================
+   ESTRUTURA GERAL
+   ===================================================== */
+
+#vm-post-pagina {
     width: 100%;
-    padding: 40px 0 80px;
+    padding: 60px 20px 80px;
     background: #f5f2e9;
-    color: #444;
-    font-family: "Playfair Display SC", serif;
 }
 
-.avaliacao-container {
-    width: 90%;
-    max-width: 1000px;
+#vm-post-container {
+    width: 100%;
+    max-width: 950px;
     margin: 0 auto;
 }
 
-/* =========================================================
-   CABEÇALHO
-   PADRÃO DA PÁGINA DE AGENDAMENTO
-   ========================================================= */
 
-.avaliacao-header {
-    margin-bottom: 45px;
-    text-align: center;
-}
+/* =====================================================
+   CARD DA POSTAGEM
+   ===================================================== */
 
-.avaliacao-header small {
-    display: block;
-    margin-bottom: 10px;
-    color: #819d96;
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 3px;
-}
-
-.avaliacao-header h1 {
-    margin: 0 0 16px;
-    color: #3e746d;
-    font-family: "Playfair Display SC", serif;
-    font-size: 42px;
-    font-weight: 400;
-    letter-spacing: 2px;
-    line-height: 1.2;
-    text-transform: uppercase;
-}
-
-.avaliacao-header p {
-    margin: 0;
-    color: #77766f;
-    font-family: "Playfair Display SC", serif;
-    font-size: 12px;
-    font-weight: 400;
-    letter-spacing: .8px;
-    line-height: 1.7;
-}
-
-/* =========================================================
-   ÁREA PRINCIPAL
-   ========================================================= */
-
-.avaliacao-card {
+#vm-post-artigo {
     width: 100%;
-    padding: 35px;
-    background: #d9ded2;
-    border: none;
-    border-radius: 10px;
-    box-shadow: none;
+    overflow: hidden;
+    background: #eeece3;
+    border: 1px solid #d6c5a6;
+    border-radius: 3px;
 }
 
-/* =========================================================
-   PROCEDIMENTO REALIZADO
-   ========================================================= */
 
-.avaliacao-procedimento {
-    margin-bottom: 30px;
-    padding: 0 0 25px;
-    border-bottom: 1px solid rgba(47, 109, 103, .20);
+/* =====================================================
+   IMAGEM
+   ===================================================== */
+
+#vm-post-imagem-area {
+    width: 100%;
+    height: 370px;
+    overflow: hidden;
 }
 
-.avaliacao-procedimento > small {
+#vm-post-imagem {
     display: block;
-    margin-bottom: 10px;
-    color: #819d96;
-    font-size: 9px;
-    font-weight: 600;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* =====================================================
+   CONTEÚDO DA POSTAGEM
+   ===================================================== */
+
+#vm-post-conteudo {
+    padding: 48px 55px;
+}
+
+
+/* CATEGORIA */
+
+#vm-post-categoria {
+    display: inline-block;
+    margin-bottom: 18px;
+    color: #8b7963;
+    font-family: "Playfair Display SC", serif;
+    font-size: 11px;
     letter-spacing: 2px;
     text-transform: uppercase;
 }
 
-.avaliacao-procedimento h2 {
+
+/* TÍTULO */
+
+#vm-post-titulo {
     margin: 0 0 15px;
-    color: #3e746d;
+    color: #51483f;
+    font-family: "Playfair Display SC", serif;
+    font-size: 36px;
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+
+/* AUTOR */
+
+#vm-post-autor {
+    margin: 0 0 35px;
+    color: #8b8479;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 17px;
+}
+
+
+/* TEXTO */
+
+#vm-post-texto {
+    color: #514d47;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.85;
+    white-space: pre-line;
+}
+
+
+/* =====================================================
+   INTERAÇÃO E CURTIDAS
+   ===================================================== */
+
+#vm-post-interacao {
+    margin-top: 38px;
+    padding-top: 25px;
+    border-top: 1px solid #d6cfc1;
+}
+
+#vm-post-form-curtir {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+
+/* BOTÃO CURTIR */
+
+#vm-post-botao-curtir {
+    padding: 12px 23px;
+    background: #7d958d;
+    color: #fff;
+    border: none;
+    border-radius: 0;
+    font-family: "Playfair Display SC", serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background .2s ease;
+}
+
+#vm-post-botao-curtir:hover {
+    background: #3e746d;
+}
+
+#vm-post-botao-curtir.vm-post-curtido {
+    background: #df8684;
+}
+
+#vm-post-botao-curtir.vm-post-curtido:hover {
+    background: #b75d5a;
+}
+
+
+/* =====================================================
+   ÁREA DE COMENTÁRIOS
+   ===================================================== */
+
+#vm-post-comentarios-area {
+    width: 100%;
+    margin-top: 30px;
+    padding: 38px 45px;
+    background: #eeece3;
+    border: 1px solid #d6c5a6;
+    border-radius: 3px;
+}
+
+#vm-post-comentarios-conteudo {
+    width: 100%;
+}
+
+
+/* =====================================================
+   TÍTULOS DOS COMENTÁRIOS
+   ===================================================== */
+
+#vm-post-titulo-comentar,
+#vm-post-titulo-comentarios {
+    margin: 0 0 22px;
+    color: #51483f;
     font-family: "Playfair Display SC", serif;
     font-size: 25px;
     font-weight: 400;
-    letter-spacing: 1px;
-    text-transform: uppercase;
+    letter-spacing: .4px;
 }
 
-.avaliacao-dados {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px 30px;
+#vm-post-titulo-comentarios {
+    margin-top: 38px;
+    padding-top: 28px;
+    border-top: 1px solid #d6cfc1;
 }
 
-.avaliacao-dados span {
-    color: #666;
-    font-family: "Playfair Display SC", serif;
-    font-size: 11px;
-    letter-spacing: .5px;
-}
 
-/* =========================================================
+/* =====================================================
    FORMULÁRIO
-   ========================================================= */
+   ===================================================== */
 
-.form-avaliacao {
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
-}
-
-.campo-avaliacao {
-    display: flex;
-    flex-direction: column;
+#vm-post-area-comentar {
     width: 100%;
 }
 
-.campo-avaliacao > label {
-    display: block;
-    margin: 0 0 12px;
-    color: #52635f;
-    font-family: "Playfair Display SC", serif;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 1.2px;
-    line-height: 1.6;
-    text-transform: uppercase;
-}
-
-/* =========================================================
-   ESTRELAS
-   ========================================================= */
-
-.estrelas-avaliacao {
+#vm-post-form-comentario {
     display: flex;
-    flex-direction: row-reverse;
-    justify-content: flex-end;
-    align-self: flex-start;
-    gap: 5px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
 }
 
-.estrelas-avaliacao input {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    opacity: 0;
-}
 
-.estrelas-avaliacao label {
-    margin: 0;
-    color: #b8bdb2;
-    font-family: Arial, sans-serif;
-    font-size: 32px;
-    line-height: 1.3;
-    cursor: pointer;
-    transition: color .2s ease;
-}
+/* CAMPO DE TEXTO */
 
-.estrelas-avaliacao label:hover,
-.estrelas-avaliacao label:hover ~ label,
-.estrelas-avaliacao input:checked ~ label {
-    color: #b49a63;
-}
-
-.estrelas-avaliacao input:focus-visible + label {
-    outline: 2px solid #2f6d67;
-    outline-offset: 3px;
-}
-
-/* =========================================================
-   CAMPO DE COMENTÁRIO
-   PADRÃO DOS INPUTS DO SITE
-   ========================================================= */
-
-.campo-avaliacao textarea {
+#vm-post-campo-comentario {
     display: block;
     width: 100%;
-    min-height: 125px;
-    padding: 13px 14px;
-    background: #f8f7f1;
-    border: 1px solid #c7cec8;
-    border-radius: 3px;
-    color: #414744;
-    font-family: "Playfair Display SC", serif;
-    font-size: 12px;
-    font-weight: 400;
-    letter-spacing: .5px;
-    line-height: 1.7;
-    outline: none;
-    resize: vertical;
-    transition: border-color .2s ease, background-color .2s ease;
-}
-
-.campo-avaliacao textarea::placeholder {
-    color: #999891;
-    font-family: "Playfair Display SC", serif;
-    font-size: 11px;
-    letter-spacing: .5px;
-}
-
-.campo-avaliacao textarea:focus {
-    background: #fff;
-    border-color: #2f6d67;
-    box-shadow: 0 0 0 2px rgba(47, 109, 103, .08);
-}
-
-/* =========================================================
-   ERROS DE VALIDAÇÃO
-   ========================================================= */
-
-.erro-avaliacao {
-    margin-top: 8px;
-    color: #873836;
-    font-family: "Playfair Display SC", serif;
-    font-size: 11px;
-    letter-spacing: .5px;
-}
-
-/* =========================================================
-   BOTÕES
-   PADRÃO DOS BOTÕES DO SITE
-   ========================================================= */
-
-.acoes-avaliacao {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 12px;
-    margin-top: 5px;
-    padding-top: 25px;
-    border-top: 1px solid rgba(47, 109, 103, .15);
-}
-
-.botao-voltar-avaliacao,
-.botao-enviar-avaliacao {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 190px;
-    min-height: 45px;
-    padding: 12px 25px;
-    border: none;
+    min-height: 130px;
+    padding: 16px 18px;
+    background: #f8f6ef;
+    color: #514d47;
+    border: 1px solid #c9c2b4;
     border-radius: 0;
+    outline: none;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 18px;
+    line-height: 1.6;
+    resize: vertical;
+    transition: border-color .2s ease;
+}
+
+#vm-post-campo-comentario::placeholder {
+    color: #999287;
+}
+
+#vm-post-campo-comentario:focus {
+    border-color: #7d958d;
+}
+
+
+/* BOTÃO PUBLICAR */
+
+#vm-post-publicar {
+    padding: 13px 25px;
     background: #7d958d;
     color: #fff;
+    border: none;
+    border-radius: 0;
     font-family: "Playfair Display SC", serif;
     font-size: 11px;
-    font-weight: 400;
     letter-spacing: 1px;
-    text-align: center;
-    text-decoration: none;
-    text-transform: uppercase;
     cursor: pointer;
-    transition: background-color .25s ease, transform .2s ease;
+    transition: background .2s ease;
 }
 
-.botao-voltar-avaliacao:hover,
-.botao-enviar-avaliacao:hover {
-    background: #2f6d67;
+#vm-post-publicar:hover {
+    background: #3e746d;
+}
+
+
+/* =====================================================
+   COMENTÁRIOS PUBLICADOS
+   ===================================================== */
+
+#vm-post-comentarios {
+    width: 100%;
+}
+
+.vm-post-comentario {
+    padding: 20px 0;
+    border-bottom: 1px solid #d6cfc1;
+}
+
+.vm-post-comentario:first-of-type {
+    padding-top: 5px;
+}
+
+
+/* NOME DO AUTOR */
+
+.vm-post-comentario-autor {
+    display: block;
+    margin-bottom: 7px;
+    color: #7d958d;
+    font-family: "Playfair Display SC", serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: .4px;
+}
+
+
+/* TEXTO DO COMENTÁRIO */
+
+.vm-post-comentario-texto {
+    margin: 0;
+    color: #514d47;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 19px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+
+/* =====================================================
+   MENSAGENS E LOGIN
+   ===================================================== */
+
+#vm-post-sem-comentarios,
+#vm-post-login {
+    color: #827b70;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+#vm-post-login a {
+    color: #3e746d;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+#vm-post-login a:hover {
+    color: #873836;
+}
+
+
+/* =====================================================
+   BOTÃO VOLTAR
+   ===================================================== */
+
+#vm-post-area-voltar {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 22px;
+}
+
+#vm-post-voltar {
+    display: inline-block;
+    padding: 13px 35px;
+    background: #7d958d;
     color: #fff;
-    transform: translateY(-2px);
+    border: none;
+    border-radius: 0;
+    font-family: "Playfair Display SC", serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .2s ease;
 }
 
-.botao-voltar-avaliacao:focus-visible,
-.botao-enviar-avaliacao:focus-visible {
-    outline: 2px solid #2f6d67;
-    outline-offset: 3px;
+#vm-post-voltar:hover {
+    background: #3e746d;
+    color: #fff;
 }
 
-/* =========================================================
-   RESPONSIVIDADE
-   ========================================================= */
+
+/* =====================================================
+   RESPONSIVIDADE - TABLETS
+   ===================================================== */
 
 @media (max-width: 768px) {
-    .pagina-avaliacao {
-        padding: 35px 0 55px;
+
+    #vm-post-pagina {
+        padding: 40px 18px 60px;
     }
 
-    .avaliacao-container {
-        width: 90%;
+    #vm-post-imagem-area {
+        height: 280px;
     }
 
-    .avaliacao-header {
-        margin-bottom: 35px;
+    #vm-post-conteudo {
+        padding: 35px 30px;
     }
 
-    .avaliacao-header h1 {
-        font-size: 32px;
+    #vm-post-titulo {
+        font-size: 30px;
     }
 
-    .avaliacao-card {
-        padding: 25px 22px;
-    }
-
-    .avaliacao-procedimento h2 {
-        font-size: 21px;
-    }
-
-    .avaliacao-dados {
-        flex-direction: column;
-        gap: 8px;
-    }
-
-    .acoes-avaliacao {
-        flex-direction: column-reverse;
-        align-items: stretch;
-    }
-
-    .botao-voltar-avaliacao,
-    .botao-enviar-avaliacao {
-        width: 100%;
-        min-width: 0;
-    }
-}
-
-@media (max-width: 480px) {
-    .avaliacao-header h1 {
-        font-size: 27px;
-        letter-spacing: 1px;
-    }
-
-    .avaliacao-header p {
-        font-size: 11px;
-    }
-
-    .avaliacao-card {
-        padding: 22px 17px;
-    }
-
-    .avaliacao-procedimento h2 {
+    #vm-post-texto {
         font-size: 19px;
     }
 
-    .campo-avaliacao > label {
-        font-size: 10px;
+    #vm-post-comentarios-area {
+        padding: 30px;
     }
+
+    #vm-post-titulo-comentar,
+    #vm-post-titulo-comentarios {
+        font-size: 23px;
+    }
+}
+
+
+/* =====================================================
+   RESPONSIVIDADE - CELULARES
+   ===================================================== */
+
+@media (max-width: 480px) {
+
+    #vm-post-pagina {
+        padding: 30px 13px 45px;
+    }
+
+    #vm-post-imagem-area {
+        height: 220px;
+    }
+
+    #vm-post-conteudo {
+        padding: 27px 21px;
+    }
+
+    #vm-post-titulo {
+        font-size: 25px;
+    }
+
+    #vm-post-autor {
+        font-size: 16px;
+        margin-bottom: 25px;
+    }
+
+    #vm-post-texto {
+        font-size: 18px;
+        line-height: 1.75;
+    }
+
+    #vm-post-comentarios-area {
+        margin-top: 20px;
+        padding: 25px 20px;
+    }
+
+    #vm-post-titulo-comentar,
+    #vm-post-titulo-comentarios {
+        font-size: 21px;
+    }
+
+    #vm-post-campo-comentario {
+        font-size: 17px;
+    }
+
+    .vm-post-comentario-autor {
+        font-size: 13px;
+    }
+
+    .vm-post-comentario-texto {
+        font-size: 18px;
+    }
+
+    #vm-post-publicar {
+        width: 100%;
+    }
+
+    #vm-post-area-voltar {
+        margin-top: 18px;
+    }
+
+    #vm-post-voltar {
+        padding: 12px 28px;
+    }
+}
+#vm-post-titulo,
+#vm-post-titulo-comentar,
+#vm-post-titulo-comentarios {
+    color: #3e746d;
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+#vm-post-titulo {
+    font-size: 38px;
+    line-height: 1.2;
+}
+
+#vm-post-titulo-comentar,
+#vm-post-titulo-comentarios {
+    font-size: 29px;
+}
+
+/* CARD DA POSTAGEM */
+#vm-post-artigo {
+    background: #e7e5de;
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+/* CARD DOS COMENTÁRIOS */
+#vm-post-comentarios-area {
+    background: #e7e5de;
+    border: none;
+    border-radius: 15px;
+    margin-top: 25px;
+    padding: 38px 45px;
 }

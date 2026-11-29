@@ -1,255 +1,160 @@
-<!DOCTYPE html>
 
+<!DOCTYPE html>
 <html lang="pt-br">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta charset="UTF-8">
+    <title>Produto | Valéria Maciel Estética</title>
 
-<meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
->
+    <!-- FONTES -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<title>Vitrine | Administração</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Parisienne&family=Playfair+Display+SC&display=swap" rel="stylesheet">
 
+    <!-- BOOTSTRAP -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-<!-- FONTES -->
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-
-<link
-    rel="preconnect"
-    href="https://fonts.gstatic.com"
-    crossorigin
->
-
-<link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Parisienne&family=Playfair+Display+SC&display=swap"
-    rel="stylesheet"
->
-
-
-<!-- BOOTSTRAP -->
-
-<link
-    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-    rel="stylesheet"
->
-
-
-<!-- CSS -->
-
-<link
-    rel="stylesheet"
-    href="{{ asset('css/style.css') }}"
->
-
-<link
-    rel="stylesheet"
-    href="{{ asset('css/admin.css') }}"
->
-
-
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
 </head>
-
 
 <body>
 
-
 @include('admin._partials_admin.header_admin')
 
+<main class="produto-visualizacao">
 
-<main class="vitrine-detalhe">
+    <div class="produto-visualizacao-container">
 
-    <div class="vitrine-detalhe-container">
+        <!-- CABEÇALHO -->
+        <header class="produto-visualizacao-header">
 
+            <span>VITRINE ADMINISTRATIVA</span>
 
-        <!-- TÍTULO -->
+            <h1>{{ $vitrine->nome }}</h1>
 
-        <div class="vitrine-detalhe-titulo">
+            <p>Detalhes do produto</p>
 
-            <h1>
-                {{ $vitrine->nome }}
-            </h1>
+        </header>
 
-            <p>
-                Detalhes do produto
-            </p>
-
-        </div>
-
-
-        <!-- CONTEÚDO -->
-
-        <div class="vitrine-detalhe-conteudo">
-
+        <!-- PRODUTO -->
+        <section class="produto-visualizacao-conteudo">
 
             <!-- IMAGEM -->
+            <div class="produto-visualizacao-foto">
 
-            <div class="vitrine-detalhe-imagem">
+                @if($vitrine->imagem)
 
-            @if($vitrine->imagem)
+                    <img
+                        src="{{ $vitrine->imagem }}"
+                        alt="{{ $vitrine->nome }}"
+                    >
 
-<img
-    src="{{ $vitrine->imagem }}"
-    alt="{{ $vitrine->nome }}"
->
+                @else
 
-@else
+                    <div class="produto-visualizacao-sem-foto">
+                        Imagem não disponível
+                    </div>
 
-<div class="sem-imagem">
-    Imagem não disponível
-</div>
-
-@endif
+                @endif
 
             </div>
 
-
             <!-- INFORMAÇÕES -->
+            <div class="produto-visualizacao-dados">
 
-            <div class="vitrine-detalhe-informacoes">
-
-
-                <div class="vitrine-detalhe-item">
-
-                    <strong>
-                        Marca
-                    </strong>
-
-                    <span>
-                        {{ $vitrine->marca }}
-                    </span>
-
+                <div class="produto-visualizacao-identificacao">
+                    <span>INFORMAÇÕES DO PRODUTO</span>
+                    <h2>{{ $vitrine->nome }}</h2>
                 </div>
 
-                <div class="vitrine-detalhe-item">
-
-<strong>
-    Categoria
-</strong>
-
-<span>
-    {{ $vitrine->categoria ?? 'Não informada' }}
-</span>
-
-</div>
-                <div class="vitrine-detalhe-item">
-
-                    <strong>
-                        Descrição
-                    </strong>
-
-                    <span>
-                        {{ $vitrine->descricao }}
-                    </span>
-
+                <div class="produto-visualizacao-campo">
+                    <span>Marca</span>
+                    <p>{{ $vitrine->marca ?: 'Não informada' }}</p>
                 </div>
 
+                <div class="produto-visualizacao-campo">
+                    <span>Categoria</span>
+                    <p>{{ $vitrine->categoria ?? 'Não informada' }}</p>
+                </div>
 
-                <div class="vitrine-detalhe-item">
+                <div class="produto-visualizacao-campo">
+                    <span>Descrição</span>
+                    <p>{{ $vitrine->descricao ?: 'Sem descrição cadastrada.' }}</p>
+                </div>
 
+                <div class="produto-visualizacao-preco">
+                    <span>Preço</span>
                     <strong>
-                        Preço
-                    </strong>
-
-                    <span class="vitrine-detalhe-preco">
                         R$ {{ number_format($vitrine->preco, 2, ',', '.') }}
-                    </span>
-
+                    </strong>
                 </div>
 
-
-                <div class="vitrine-detalhe-item">
-
-                    <strong>
-                        Status
-                    </strong>
+                <div class="produto-visualizacao-campo">
+                    <span>Disponibilidade</span>
 
                     @if($vitrine->disponivel)
-
-                        <span class="vitrine-status disponivel">
+                        <p class="produto-visualizacao-status status-disponivel">
                             Disponível
-                        </span>
-
+                        </p>
                     @else
-
-                        <span class="vitrine-status indisponivel">
+                        <p class="produto-visualizacao-status status-indisponivel">
                             Indisponível
-                        </span>
-
+                        </p>
                     @endif
-
                 </div>
 
-
-                <div class="vitrine-detalhe-item">
-
-                    <strong>
-                        Link para contato
-                    </strong>
+                <div class="produto-visualizacao-campo">
+                    <span>Link para contato</span>
 
                     @if($vitrine->link_contato)
-
                         <a
                             href="{{ $vitrine->link_contato }}"
                             target="_blank"
-                            class="vitrine-link"
+                            rel="noopener noreferrer"
+                            class="produto-visualizacao-link"
                         >
-                            {{ $vitrine->link_contato }}
+                            Acessar link de contato
                         </a>
-
                     @else
-
-                        <span>
-                            Não informado
-                        </span>
-
+                        <p>Não informado</p>
                     @endif
-
                 </div>
-
 
             </div>
 
-        </div>
+        </section>
 
-
-        <!-- BOTÕES -->
-
-        <div class="vitrine-detalhe-acoes">
-
-            <a
-                href="{{ route('admin.vitrine.edit', $vitrine) }}"
-                class="vitrine-detalhe-botao editar"
-            >
-                Editar
-            </a>
-
+        <!-- AÇÕES -->
+        <div class="produto-visualizacao-acoes">
 
             <a
                 href="{{ route('admin.vitrine.index') }}"
-                class="vitrine-detalhe-botao voltar"
+                class="produto-visualizacao-voltar"
             >
-                Voltar
+                VOLTAR
+            </a>
+
+            <a
+                href="{{ route('admin.vitrine.edit', $vitrine) }}"
+                class="produto-visualizacao-editar"
+            >
+                EDITAR PRODUTO
             </a>
 
         </div>
-
 
     </div>
 
 </main>
 
-<script
-    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 @include('admin._partials_admin.footer_admin')
 
-
 </body>
-
 </html>
-

@@ -1,152 +1,156 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
 
 <head>
 
-    @include('admin._partials_admin.header_admin')
-
     <meta charset="UTF-8">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Agenda | Valéria Maciel Estética</title>
+    <title>Postagem | Valéria Maciel Estética</title>
 
+    <!-- FONTES -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <!-- =====================================================
-         BOOTSTRAP
-    ====================================================== -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Parisienne&family=Playfair+Display+SC:wght@400;700&display=swap" rel="stylesheet">
 
-    <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
-        rel="stylesheet"
-    >
+    <!-- BOOTSTRAP -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
 
+    <!-- CSS ADMINISTRATIVO -->
+    <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
 
-    <!-- =====================================================
-         FONTES
-    ====================================================== -->
+</head>
 
-    <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap"
-        rel="stylesheet"
-    >
+<body>
 
-    <link
-        href="https://fonts.googleapis.com/css2?family=Parisienne&display=swap"
-        rel="stylesheet"
-    >
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display+SC:wght@400;700&display=swap"
-        rel="stylesheet"
-    >
+    <!-- HEADER ADMIN -->
+    @include('admin._partials_admin.header_admin')
 
 
-    <!-- =====================================================
-         CSS DO SITE
-    ====================================================== -->
+    <main class="blog-post-admin">
 
-    <!-- <link
-        rel="stylesheet"
-        href="{{ asset('css/style.css') }}"
-    > -->
+        <div class="blog-post-admin-container">
 
-    <link
-        rel="stylesheet"
-        href="{{ asset('css/admin.css') }}"
-    >
-   
+           
 
-<div class="container py-5">
 
-    <a
-        href="{{ route('admin.blog.index') }}"
-        class="btn btn-secondary mb-4"
-    >
-        ← VOLTAR
-    </a>
+            <!-- POSTAGEM -->
+            <article class="blog-post-admin-card">
 
-    <div class="card shadow-sm">
+                <!-- IMAGEM -->
+                @if($post->imagem)
 
-        @if($post->imagem)
+                    <div class="blog-post-admin-imagem">
 
-            <img
-                src="{{ asset('storage/' . $post->imagem) }}"
-                class="card-img-top"
-                style="max-height:500px; object-fit:cover;"
-                alt="{{ $post->titulo }}"
-            >
+                        <img
+                            src="{{ asset('storage/' . $post->imagem) }}"
+                            alt="{{ $post->titulo }}"
+                        >
 
-        @endif
+                    </div>
 
-        <div class="card-body">
+                @endif
 
-            <span class="badge bg-secondary">
-                {{ $post->categoria ?? 'Sem categoria' }}
-            </span>
 
-            <h1 class="mt-3">
-                {{ $post->titulo }}
-            </h1>
+                <!-- CONTEÚDO -->
+                <div class="blog-post-admin-conteudo">
 
-            <p class="text-muted">
-                Publicado por {{ $post->autor->name }}
-            </p>
+                    <!-- CATEGORIA -->
+                    <span class="blog-post-admin-categoria">
+                        {{ $post->categoria ?? 'Sem categoria' }}
+                    </span>
 
-            <hr>
 
-            <p style="white-space: pre-line;">
-                {{ $post->conteudo }}
-            </p>
+                    <!-- TÍTULO -->
+                    <h1 class="blog-post-admin-titulo">
+                        {{ $post->titulo }}
+                    </h1>
 
-            <hr>
 
-            <h4>
-                ❤️ {{ $post->curtidas_count }} curtidas
-            </h4>
-
-            <h4 class="mt-4">
-                💬 Comentários
-            </h4>
-
-            @forelse($post->comentarios as $comentario)
-
-                <div class="border rounded p-3 mt-3">
-
-                    <strong>
-                        {{ $comentario->usuario->name }}
-                    </strong>
-
-                    <p class="mb-0 mt-2">
-                        {{ $comentario->comentario }}
+                    <!-- AUTOR -->
+                    <p class="blog-post-admin-autor">
+                        Publicado por {{ $post->autor->name }}
                     </p>
+
+
+                    <div class="blog-post-admin-divisor"></div>
+
+
+                    <!-- TEXTO -->
+                    <div class="blog-post-admin-texto">
+                        {{ $post->conteudo }}
+                    </div>
+
+
+                    <div class="blog-post-admin-divisor"></div>
+
+
+                    <!-- CURTIDAS -->
+                    <div class="blog-post-admin-curtidas">
+
+                        <span>♡</span>
+
+                        <p>
+                            {{ $post->curtidas_count }} 
+                        </p>
+
+                    </div>
+
+
+                    <!-- COMENTÁRIOS -->
+                    <section class="blog-post-admin-comentarios">
+
+                        <h2>Comentários</h2>
+
+                        @forelse($post->comentarios as $comentario)
+
+                            <div class="blog-post-admin-comentario">
+
+                                <strong>
+                                    {{ $comentario->usuario->name }}
+                                </strong>
+
+                                <p>
+                                    {{ $comentario->comentario }}
+                                </p>
+
+                            </div>
+
+                        @empty
+
+                            <p class="blog-post-admin-sem-comentarios">
+                                Ainda não há comentários.
+                            </p>
+
+                        @endforelse
+
+                    </section>
 
                 </div>
 
-            @empty
+            </article>
 
-                <p class="text-muted mt-3">
-                    Ainda não há comentários.
-                </p>
-
-            @endforelse
 
         </div>
 
-    </div>
-
+        <div class="blog-post-admin-voltar-area blog-post-admin-voltar-inferior">
+    <a href="{{ route('admin.blog.index') }}" class="blog-post-admin-voltar">
+        VOLTAR AO BLOG
+    </a>
 </div>
 
-@include('_partials.footer')
+    </main>
 
 
-<!-- =========================================================
-     BOOTSTRAP JS
-========================================================= -->
+    <!-- FOOTER ADMIN -->
+    @include('admin._partials_admin.footer_admin')
 
-<script
-    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js">
-</script>
+
+    <!-- BOOTSTRAP JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

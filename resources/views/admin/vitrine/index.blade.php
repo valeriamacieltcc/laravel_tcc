@@ -77,15 +77,10 @@
 
 <!-- AÇÕES ADMIN -->
 
-<div class="vitrine-admin-acoes">
-
-    <a
-        href="{{ route('admin.vitrine.create') }}"
-        class="vitrine-editar"
-    >
+<div class="botao-cadastrar-produto">
+    <a href="{{ route('admin.vitrine.create') }}">
         + Cadastrar produto
     </a>
-
 </div>
 
 

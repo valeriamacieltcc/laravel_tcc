@@ -606,24 +606,20 @@
                     </div>
                     @endforeach
 
-</div>
 
 
+
+ </div>
+
+@else
 
     <div class="sem-dados">
-        @else
+        <p>
+            Nenhum agendamento realizado por esta cliente.
+        </p>
+    </div>
 
-
-            <div class="sem-dados">
-
-                <p>
-                    Nenhum agendamento realizado por esta cliente.
-                </p>
-
-            </div>
-
-
-        @endif
+@endif
 
 
     </section>

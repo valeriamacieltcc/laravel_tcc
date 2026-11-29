@@ -154,7 +154,7 @@
             class="botao-favorito"
         >
 
-            {{ $favoritado ? '♥ Favoritado' : '♡ Favoritar' }}
+            {{ $favoritado ? '♥ Favoritado' : '♡ FAVORITAR' }}
 
         </button>
 
@@ -179,7 +179,7 @@
                 href="{{ route('cliente.vitrine.index') }}"
                 class="voltar"
             >
-                 vitrine
+                 VOLTAR 
             </a>
 
         </div>

@@ -45,6 +45,19 @@
 >
 </head>
 
+
+<style>
+    .cards .card .card-body .btn {
+    border-radius: 0 !important;
+    transition: none;
+}
+
+.cards .card .card-body .btn:hover {
+    color: #fff !important; /* mantém a cor original da fonte */
+    background-color: #2f6d67; /* mantém a cor original do botão */
+    text-decoration: none;
+}
+</style>
    
 
 

@@ -10388,4 +10388,1554 @@ body{
     box-sizing: border-box;
 }
 
+/* BOTÃO CADASTRAR PRODUTO */
 
+.botao-cadastrar-produto {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    width: 100%;
+    margin: 25px 0 40px;
+    padding-right: 390px;
+}
+
+.botao-cadastrar-produto a {
+    display: inline-block;
+    background-color: #3e746d;
+    color: #ffffff;
+    padding: 12px 25px;
+    text-decoration: none;
+   font-family: 'Playfair Display SC', serif;
+text-transform: uppercase;
+letter-spacing: 1px;
+font-size: 14px;
+    font-weight: 500;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    border-radius: 0;
+    transition: background-color 0.3s ease;
+    
+}
+
+.botao-cadastrar-produto a:hover {
+    background-color: #2f6d67;
+    color: #ffffff;
+    border: none;
+    box-shadow: none;
+}
+
+
+
+/* ==========================================
+   BLOG ADMIN - VISUALIZAÇÃO DA POSTAGEM
+   PADRÃO VISUAL DO BLOG DA CLIENTE
+========================================== */
+
+.blog-post-admin {
+    width: 100%;
+    min-height: 70vh;
+    padding: 55px 5% 80px;
+    background-color: #f5f2e9;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+.blog-post-admin-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* VOLTAR */
+
+.blog-post-admin-voltar-area {
+    margin-bottom: 25px;
+}
+
+.blog-post-admin-voltar {
+    color: #3e746d;
+    font-family: 'Playfair Display SC', serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: color .3s ease;
+}
+
+.blog-post-admin-voltar:hover {
+    color: #2f6d67;
+}
+
+/* CARD DA POSTAGEM */
+
+.blog-post-admin-card {
+    width: 100%;
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 15px;
+    background-color: #d9ded2;
+    border: none;
+    border-radius: 12px;
+    box-shadow: none;
+    overflow: hidden;
+}
+
+/* IMAGEM */
+
+.blog-post-admin-imagem {
+    width: 100%;
+    height: 380px;
+    overflow: hidden;
+    background-color: #f5f2e9;
+    border-radius: 6px;
+}
+
+.blog-post-admin-imagem img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+}
+
+/* CONTEÚDO */
+
+.blog-post-admin-conteudo {
+    padding: 30px 38px;
+}
+
+/* CATEGORIA */
+
+.blog-post-admin-categoria {
+    display: inline-block;
+  
+  
+    color: #727171;
+    font-family: 'Playfair Display SC', serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 0px;
+}
+
+/* TÍTULO */
+
+.blog-post-admin-titulo {
+    margin: 20px 0 12px;
+    color: #2f6d67;
+    font-family: 'Playfair Display SC', serif;
+    font-size: clamp(27px, 4vw, 36px);
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+/* AUTOR */
+
+.blog-post-admin-autor {
+    margin: 0;
+    color: #7d958d;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+}
+
+/* DIVISÓRIAS */
+
+.blog-post-admin-divisor {
+    width: 100%;
+    height: 1px;
+    margin: 25px 0;
+    background-color: #b9c9bd;
+}
+
+/* TEXTO */
+
+.blog-post-admin-texto {
+    color: #4f5d55;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    line-height: 1.8;
+    white-space: pre-line;
+}
+
+/* CURTIDAS */
+
+.blog-post-admin-curtidas {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.blog-post-admin-curtidas span {
+    color: #873836;
+    font-size: 25px;
+}
+
+.blog-post-admin-curtidas p {
+    margin: 0;
+    color: #3e746d;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+}
+
+/* COMENTÁRIOS */
+
+.blog-post-admin-comentarios {
+    margin-top: 30px;
+}
+
+.blog-post-admin-comentarios h2 {
+    margin-bottom: 20px;
+    color: #2f6d67;
+    font-family: 'Playfair Display SC', serif;
+    font-size: 23px;
+    font-weight: 400;
+}
+
+/* CARD DE COMENTÁRIO */
+
+.blog-post-admin-comentario {
+    margin-top: 15px;
+    padding: 18px 20px;
+    background-color: #f5f2e9;
+    border: none;
+    border-radius: 8px;
+}
+
+.blog-post-admin-comentario strong {
+    color: #3e746d;
+    font-family: 'Playfair Display SC', serif;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.blog-post-admin-comentario p {
+    margin: 8px 0 0;
+    color: #4f5d55;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+/* SEM COMENTÁRIOS */
+
+.blog-post-admin-sem-comentarios {
+    color: #7d958d;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 768px) {
+
+    .blog-post-admin {
+        padding: 35px 5% 55px;
+    }
+
+    .blog-post-admin-card {
+        padding: 10px;
+    }
+
+    .blog-post-admin-imagem {
+        height: 280px;
+    }
+
+    .blog-post-admin-conteudo {
+        padding: 25px 18px;
+    }
+
+    .blog-post-admin-titulo {
+        font-size: 27px;
+    }
+
+    .blog-post-admin-texto {
+        font-size: 17px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .blog-post-admin-imagem {
+        height: 220px;
+    }
+
+    .blog-post-admin-conteudo {
+        padding: 20px 12px;
+    }
+
+}
+
+.blog-post-admin-voltar-inferior {
+    margin-top: 30px;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.blog-post-admin-voltar-inferior {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    margin: 25px 0 0;
+    padding: 0;
+}
+
+.blog-post-admin-voltar-inferior .blog-post-admin-voltar {
+    display: inline-block;
+    position: static;
+    background: #3e746d;
+    color: #f5f2e9;
+    font-family: 'Playfair Display SC', serif;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 12px 25px;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    border-radius: 0;
+    text-decoration: none;
+}
+
+.blog-post-admin-voltar-inferior .blog-post-admin-voltar:hover {
+    background: #2f6d67;
+    color: #f5f2e9;
+}
+.blog-post-admin-voltar-inferior {
+    padding-right: 436px;
+}
+
+.blog-post-admin-voltar-inferior .blog-post-admin-voltar {
+    background: #7d958d;
+}
+
+.blog-post-admin-voltar-inferior .blog-post-admin-voltar:hover {
+    background: #6b877e;
+}
+
+
+/* =====================================================
+   NOVA PUBLICAÇÃO - VALÉRIA MACIEL ESTÉTICA
+===================================================== */
+
+/* ÁREA PRINCIPAL */
+
+.blog-criar-admin {
+    background-color: #f5f2e9;
+    min-height: 80vh;
+    padding: 55px 5% 80px;
+}
+
+.blog-criar-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* CONTAINER DO FORMULÁRIO */
+
+.blog-criar-card {
+    width: 100%;
+    background-color: #d9ded2;
+    padding: 40px 50px;
+    border: none;
+    border-radius: 12px;
+    box-shadow: none;
+}
+
+/* TÍTULO */
+
+.blog-criar-card h1 {
+    font-family: 'Playfair Display SC', serif;
+    color: #3e746d;
+    font-size: 30px;
+    font-weight: 400;
+    margin: 0 0 35px;
+    text-align: left;
+}
+
+/* ESPAÇAMENTO DOS CAMPOS */
+
+.blog-criar-card .mb-4 {
+    margin-bottom: 25px !important;
+}
+
+/* LABELS */
+
+.blog-criar-card .form-label {
+    display: block;
+    font-family: 'Playfair Display SC', serif;
+    color: #3e746d;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.7px;
+    margin-bottom: 9px;
+}
+
+/* CAMPOS DE TEXTO E SELECT */
+
+.blog-criar-card .form-control {
+    width: 100%;
+    background-color: #f5f2e9;
+    color: #3e514b;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 400;
+    border: 1px solid #b9c9bd;
+    border-radius: 6px;
+    padding: 12px 15px;
+    box-shadow: none;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.blog-criar-card .form-control:focus {
+    background-color: #f5f2e9;
+    color: #3e514b;
+    border-color: #7d958d;
+    box-shadow: 0 0 0 2px rgba(125, 149, 141, 0.15);
+}
+
+/* SELECT */
+
+.blog-criar-card select.form-control {
+    cursor: pointer;
+    min-height: 48px;
+}
+
+/* CAMPO DE IMAGEM */
+
+.blog-criar-card input[type="file"] {
+    padding: 10px 12px;
+    cursor: pointer;
+}
+
+.blog-criar-card input[type="file"]::file-selector-button {
+    background-color: #d9ded2;
+    color: #3e746d;
+    font-family: 'Cormorant Garamond', serif;
+    border: none;
+    border-radius: 4px;
+    padding: 7px 13px;
+    margin-right: 12px;
+    cursor: pointer;
+}
+
+/* TEXTAREA */
+
+.blog-criar-card textarea.form-control {
+    min-height: 220px;
+    line-height: 1.6;
+    resize: vertical;
+}
+
+/* CHECKBOX */
+
+.blog-criar-card .form-check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-left: 0;
+    margin-top: 5px;
+}
+
+.blog-criar-card .form-check-input {
+    float: none;
+    flex-shrink: 0;
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    background-color: #f5f2e9;
+    border: 1px solid #7d958d;
+    border-radius: 3px;
+    box-shadow: none;
+    cursor: pointer;
+}
+
+.blog-criar-card .form-check-input:checked {
+    background-color: #7d958d;
+    border-color: #7d958d;
+}
+
+.blog-criar-card .form-check-input:focus {
+    border-color: #7d958d;
+    box-shadow: none;
+}
+
+.blog-criar-card .form-check-label {
+    font-family: 'Cormorant Garamond', serif;
+    color: #3e514b;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* MENSAGENS DE ERRO */
+
+.blog-criar-card .text-danger {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    margin-top: 5px;
+}
+
+/* ÁREA DOS BOTÕES */
+
+.blog-criar-acoes {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 15px;
+    margin-top: 35px;
+    padding: 0;
+}
+
+/* BOTÕES PUBLICAR E CANCELAR */
+
+.blog-criar-publicar,
+.blog-criar-cancelar {
+    display: inline-block;
+    position: static;
+    padding: 12px 25px;
+    background-color: #7d958d;
+    color: #f5f2e9;
+    font-family: 'Playfair Display SC', serif;
+    font-size: 14px;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-decoration: none;
+    text-align: center;
+    border: none;
+    border-radius: 0;
+    outline: none;
+    box-shadow: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.blog-criar-publicar:hover,
+.blog-criar-cancelar:hover {
+    background-color: #6b877e;
+    color: #f5f2e9;
+}
+
+.blog-criar-publicar:focus,
+.blog-criar-cancelar:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 768px) {
+
+    .blog-criar-admin {
+        padding: 35px 5% 55px;
+    }
+
+    .blog-criar-card {
+        padding: 25px 20px;
+    }
+
+    .blog-criar-card h1 {
+        font-size: 25px;
+        margin-bottom: 25px;
+    }
+
+    .blog-criar-card .form-control {
+        font-size: 17px;
+    }
+
+    .blog-criar-acoes {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .blog-criar-publicar,
+    .blog-criar-cancelar {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .blog-criar-card {
+        padding: 22px 16px;
+    }
+
+    .blog-criar-card h1 {
+        font-size: 23px;
+    }
+
+    .blog-criar-card textarea.form-control {
+        min-height: 180px;
+    }
+}
+
+/* TEXTOS EM MAIÚSCULO */
+
+.blog-criar-card h1,
+.blog-criar-card .form-label,
+.blog-criar-card .form-check-label,
+.blog-criar-publicar,
+.blog-criar-cancelar {
+    text-transform: uppercase;
+}
+
+/* CAMPO DE ESCOLHA DE IMAGEM SIMPLES */
+
+.blog-criar-card input[type="file"] {
+    padding: 8px;
+    background-color: #f5f2e9;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    border: 1px solid #b9c9bd;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.blog-criar-card input[type="file"]::file-selector-button {
+    all: revert;
+    cursor: pointer;
+}
+
+/* =========================================
+   AJUSTES FINAIS - NOVA PUBLICAÇÃO
+========================================= */
+
+/* TODOS OS TEXTOS EM MAIÚSCULO */
+
+.blog-criar-card,
+.blog-criar-card input,
+.blog-criar-card select,
+.blog-criar-card textarea,
+.blog-criar-card label,
+.blog-criar-card button,
+.blog-criar-card a {
+    text-transform: uppercase;
+}
+
+/* LABELS SEM BORDAS */
+
+.blog-criar-card .form-label {
+    border: none;
+    outline: none;
+    box-shadow: none;
+}
+
+/* INPUTS E SELECTS SEM BORDAS */
+
+.blog-criar-card .form-control {
+    border: none;
+    outline: none;
+    box-shadow: none;
+    background-color: #f5f2e9;
+}
+
+.blog-criar-card .form-control:focus {
+    border: none;
+    outline: none;
+    box-shadow: none;
+    background-color: #f5f2e9;
+}
+
+/* CAMPO DE ARQUIVO SIMPLES E EM MAIÚSCULO */
+
+.blog-criar-card input[type="file"] {
+    border: none;
+    background-color: #f5f2e9;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    text-transform: uppercase;
+    box-shadow: none;
+}
+
+.blog-criar-card input[type="file"]::file-selector-button {
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+/* CHECKBOX SEM SOMBRA */
+
+.blog-criar-card .form-check-input {
+    box-shadow: none;
+    outline: none;
+}
+
+.blog-criar-card .form-check-input:focus {
+    box-shadow: none;
+    outline: none;
+}
+/* REMOVER TODOS OS ARREDONDAMENTOS */
+
+
+.blog-criar-card .form-control,
+.blog-criar-card input[type="file"],
+.blog-criar-card .form-check-input,
+.blog-criar-publicar,
+.blog-criar-cancelar {
+    border-radius: 0 !important;
+}
+
+
+/* =====================================================
+   EDITAR PUBLICAÇÃO - VALÉRIA MACIEL ESTÉTICA
+===================================================== */
+
+/* ÁREA PRINCIPAL */
+
+.blog-editar-admin {
+    width: 100%;
+    min-height: 80vh;
+    background-color: #f5f2e9;
+    padding: 55px 5% 80px;
+}
+
+.blog-editar-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* CONTAINER DO FORMULÁRIO */
+
+.blog-editar-card {
+    width: 100%;
+    background-color: #d9ded2;
+    padding: 40px 50px;
+    border: none;
+    border-radius: 10px;
+    box-shadow: none;
+}
+
+/* TODOS OS TEXTOS EM MAIÚSCULO */
+
+.blog-editar-card,
+.blog-editar-card input,
+.blog-editar-card select,
+.blog-editar-card textarea,
+.blog-editar-card label,
+.blog-editar-card button,
+.blog-editar-card a {
+    text-transform: uppercase;
+}
+
+/* TÍTULO */
+
+.blog-editar-card h1 {
+    font-family: 'Playfair Display SC', serif;
+    color: #3e746d;
+    font-size: 30px;
+    font-weight: 400;
+    margin: 0 0 35px;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+/* CAMPOS */
+
+.blog-editar-campo {
+    width: 100%;
+    margin-bottom: 25px;
+}
+
+/* LABELS */
+
+.blog-editar-card .form-label {
+    display: block;
+    font-family: 'Playfair Display SC', serif;
+    color: #3e746d;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.7px;
+    margin-bottom: 9px;
+    border: none;
+    outline: none;
+    box-shadow: none;
+}
+
+/* INPUTS E SELECT */
+
+.blog-editar-card .form-control {
+    width: 100%;
+    background-color: #f5f2e9;
+    color: #3e514b;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 400;
+    padding: 12px 15px;
+    border: none;
+    border-radius: 0;
+    outline: none;
+    box-shadow: none;
+}
+
+.blog-editar-card .form-control:focus {
+    background-color: #f5f2e9;
+    color: #3e514b;
+    border: none;
+    outline: none;
+    box-shadow: none;
+}
+
+/* SELECT */
+
+.blog-editar-card select.form-control {
+    min-height: 48px;
+    cursor: pointer;
+}
+
+/* IMAGEM ATUAL */
+
+.blog-editar-imagem-atual {
+    width: 100%;
+    max-width: 350px;
+    height: 230px;
+    overflow: hidden;
+    background-color: #f5f2e9;
+    border: none;
+    border-radius: 0;
+}
+
+.blog-editar-imagem-atual img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: none;
+    border-radius: 0;
+    outline: none;
+    box-shadow: none;
+}
+
+/* CAMPO DE NOVA IMAGEM */
+
+.blog-editar-card input[type="file"] {
+    padding: 8px;
+    background-color: #f5f2e9;
+    color: #3e514b;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    cursor: pointer;
+}
+
+.blog-editar-card input[type="file"]::file-selector-button {
+    text-transform: uppercase;
+    font-family: 'Cormorant Garamond', serif;
+    cursor: pointer;
+}
+
+/* CONTEÚDO */
+
+.blog-editar-card textarea.form-control {
+    min-height: 220px;
+    line-height: 1.6;
+    resize: vertical;
+}
+
+/* PUBLICAÇÃO VISÍVEL */
+
+.blog-editar-publicacao {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 5px 0 30px;
+}
+
+.blog-editar-publicacao .form-check-input {
+    flex-shrink: 0;
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    background-color: #f5f2e9;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    outline: none;
+    cursor: pointer;
+}
+
+.blog-editar-publicacao .form-check-input:checked {
+    background-color: #7d958d;
+    border-color: #7d958d;
+}
+
+.blog-editar-publicacao .form-check-input:focus {
+    box-shadow: none;
+    outline: none;
+}
+
+.blog-editar-publicacao .form-check-label {
+    font-family: 'Cormorant Garamond', serif;
+    color: #3e514b;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* MENSAGENS DE ERRO */
+
+.blog-editar-card .text-danger {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    margin-top: 5px;
+}
+
+/* BOTÕES */
+
+.blog-editar-acoes {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 15px;
+    margin-top: 35px;
+    padding: 0;
+}
+
+.blog-editar-salvar,
+.blog-editar-cancelar {
+    display: inline-block;
+    position: static;
+    padding: 12px 25px;
+    background-color: #7d958d;
+    color: #f5f2e9;
+    font-family: 'Playfair Display SC', serif;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    text-align: center;
+    border: none;
+    border-radius: 0;
+    outline: none;
+    box-shadow: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.blog-editar-salvar:hover,
+.blog-editar-cancelar:hover {
+    background-color: #6b877e;
+    color: #f5f2e9;
+}
+
+.blog-editar-salvar:focus,
+.blog-editar-cancelar:focus {
+    border: none;
+    outline: none;
+    box-shadow: none;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 768px) {
+
+    .blog-editar-admin {
+        padding: 35px 5% 55px;
+    }
+
+    .blog-editar-card {
+        padding: 25px 20px;
+    }
+
+    .blog-editar-card h1 {
+        font-size: 25px;
+        margin-bottom: 25px;
+    }
+
+    .blog-editar-card .form-control {
+        font-size: 17px;
+    }
+
+    .blog-editar-imagem-atual {
+        max-width: 100%;
+        height: 210px;
+    }
+
+    .blog-editar-acoes {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .blog-editar-salvar,
+    .blog-editar-cancelar {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .blog-editar-card {
+        padding: 22px 16px;
+    }
+
+    .blog-editar-card h1 {
+        font-size: 23px;
+    }
+
+    .blog-editar-card textarea.form-control {
+        min-height: 180px;
+    }
+}
+/* CABEÇALHO DA PÁGINA */
+
+.blog-editar-cabecalho {
+    margin-bottom: 30px;
+    padding: 0 0 5px;
+}
+
+.blog-editar-identificacao {
+    display: block;
+    font-family: 'Playfair Display SC', serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #7d958d;
+    margin-bottom: 10px;
+}
+
+.blog-editar-cabecalho h1 {
+    font-family: 'Playfair Display SC', serif;
+    font-size: 36px;
+    font-weight: 400;
+    color: #3e746d;
+    text-transform: uppercase;
+    margin: 0 0 8px;
+}
+
+.blog-editar-cabecalho p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    text-transform: uppercase;
+    color: #71877e;
+    margin: 0 0 20px;
+}
+
+.blog-editar-linha {
+    width: 100%;
+    height: 1px;
+    background-color: #b9c9bd;
+}
+
+@media (max-width: 768px) {
+    .blog-editar-cabecalho h1 {
+        font-size: 28px;
+    }
+
+    .blog-editar-cabecalho p {
+        font-size: 18px;
+    }
+}
+
+
+/* =========================================
+   CABEÇALHO DA PÁGINA
+========================================= */
+
+.blog-criar-cabecalho {
+    margin-bottom: 30px;
+    padding: 0 0 5px;
+}
+
+.blog-criar-identificacao {
+    display: block;
+    font-family: 'Playfair Display SC', serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #7d958d;
+    margin-bottom: 10px;
+}
+
+.blog-criar-cabecalho h1 {
+    font-family: 'Playfair Display SC', serif;
+    font-size: 36px;
+    font-weight: 400;
+    color: #3e746d;
+    text-transform: uppercase;
+    margin: 0 0 8px;
+}
+
+.blog-criar-cabecalho p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    text-transform: uppercase !important;
+    color: #71877e;
+    margin: 0 0 20px;
+    text-transform: none;
+}
+
+.blog-criar-linha {
+    width: 100%;
+    height: 1px;
+    background-color: #b9c9bd;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 768px) {
+    .blog-criar-cabecalho h1 {
+        font-size: 28px;
+    }
+
+    .blog-criar-cabecalho p {
+        font-size: 18px;
+    }
+}
+
+
+/* =====================================================
+   BLOG ADMINISTRATIVO - VALÉRIA MACIEL ESTÉTICA
+===================================================== */
+
+/* ÁREA PRINCIPAL */
+
+.blog-lista-admin {
+    width: 100%;
+    min-height: 80vh;
+    background-color: #f5f2e9;
+    padding: 55px 5% 80px;
+}
+
+.blog-lista-container {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+}
+
+/* CABEÇALHO */
+
+.blog-lista-cabecalho {
+    margin-bottom: 35px;
+}
+
+.blog-lista-identificacao {
+    display: block;
+    font-family: 'Playfair Display SC', serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #7d958d;
+    margin-bottom: 10px;
+}
+
+.blog-lista-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.blog-lista-topo h1 {
+    font-family: 'Playfair Display SC', serif;
+    font-size: 36px;
+    font-weight: 400;
+    color: #3e746d;
+    text-transform: uppercase;
+    margin: 0 0 8px;
+}
+
+.blog-lista-topo p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-style: italic;
+    color: #71877e;
+    margin: 0;
+}
+
+.blog-lista-linha {
+    width: 100%;
+    height: 1px;
+    background-color: #b9c9bd;
+    margin-top: 22px;
+}
+
+/* BOTÃO NOVA PUBLICAÇÃO */
+
+.blog-lista-nova-publicacao {
+    display: inline-block;
+    flex-shrink: 0;
+    padding: 13px 24px;
+    background-color: #7d958d;
+    color: #f5f2e9;
+    font-family: 'Playfair Display SC', serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-decoration: none;
+    text-align: center;
+    border: none;
+    border-radius: 0;
+    transition: background-color .3s ease;
+}
+
+.blog-lista-nova-publicacao:hover {
+    background-color: #6b877e;
+    color: #f5f2e9;
+}
+
+/* MENSAGEM DE SUCESSO */
+
+.blog-lista-sucesso {
+    background-color: #d9ded2;
+    color: #3e746d;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    padding: 15px 20px;
+    margin-bottom: 30px;
+    border: none;
+    border-left: 3px solid #7d958d;
+}
+
+/* GRADE DOS CARDS */
+
+.blog-lista-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+/* CARD */
+
+.blog-lista-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background-color: #d9ded2;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: hidden;
+    transition: transform .3s ease;
+}
+
+.blog-lista-card:hover {
+    transform: translateY(-5px);
+    box-shadow: none;
+}
+
+/* IMAGEM */
+.blog-lista-imagem {
+    height: 250px;
+}
+
+.blog-lista-imagem img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    transition: transform .4s ease;
+}
+
+.blog-lista-card:hover .blog-lista-imagem img {
+    transform: scale(1.02);
+}
+
+/* CONTEÚDO */
+
+.blog-lista-conteudo {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 28px 30px 25px;
+}
+
+/* CATEGORIA */
+
+.blog-lista-categoria {
+    display: inline-block;
+    align-self: flex-start;
+    background-color: #7d958d;
+    color: #f5f2e9;
+    font-family: 'Playfair Display SC', serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    padding: 7px 13px;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 0;
+}
+
+/* TÍTULO DO CARD */
+
+.blog-lista-conteudo h2 {
+    font-family: 'Playfair Display SC', serif;
+    color: #3e746d;
+    font-size: 23px;
+    font-weight: 400;
+    line-height: 1.4;
+    text-transform: uppercase;
+    margin: 18px 0 12px;
+}
+
+/* DESCRIÇÃO */
+
+.blog-lista-descricao {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    line-height: 1.6;
+    color: #52665d;
+    margin-bottom: 22px;
+}
+
+/* INTERAÇÕES */
+
+.blog-lista-interacoes {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding: 15px 0;
+    margin-top: auto;
+    border-top: 1px solid #b9c9bd;
+}
+
+.blog-lista-interacoes span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Playfair Display SC', serif;
+    font-size: 11px;
+    letter-spacing: .5px;
+    color: #71877e;
+}
+
+.blog-lista-interacoes i {
+    font-size: 17px;
+    color: #7d958d;
+}
+
+/* BOTÕES DE AÇÃO */
+
+.blog-lista-acoes {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.blog-lista-acoes form {
+    margin: 0;
+}
+
+.blog-lista-ver,
+.blog-lista-editar,
+.blog-lista-excluir {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 16px;
+    font-family: 'Playfair Display SC', serif;
+    font-size: 11px;
+    letter-spacing: .7px;
+    text-decoration: none;
+    color: #f5f2e9;
+    background-color: #7d958d;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    cursor: pointer;
+    transition: background-color .3s ease;
+}
+
+.blog-lista-ver:hover,
+.blog-lista-editar:hover {
+    background-color: #6b877e;
+    color: #f5f2e9;
+}
+
+.blog-lista-excluir {
+    background-color: #873836;
+}
+
+.blog-lista-excluir:hover {
+    background-color: #6e2d2b;
+    color: #f5f2e9;
+}
+
+.blog-lista-acoes i {
+    font-size: 14px;
+}
+
+/* ESTADO VAZIO */
+
+.blog-lista-vazio {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 65px 20px;
+    background-color: #d9ded2;
+}
+
+.blog-lista-vazio > i {
+    display: block;
+    font-size: 38px;
+    color: #7d958d;
+    margin-bottom: 18px;
+}
+
+.blog-lista-vazio h2 {
+    font-family: 'Playfair Display SC', serif;
+    font-size: 23px;
+    font-weight: 400;
+    color: #3e746d;
+    margin-bottom: 10px;
+}
+
+.blog-lista-vazio p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    color: #71877e;
+}
+
+.blog-lista-vazio a {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 23px;
+    background-color: #7d958d;
+    color: #f5f2e9;
+    font-family: 'Playfair Display SC', serif;
+    font-size: 12px;
+    text-decoration: none;
+    border-radius: 0;
+}
+
+.blog-lista-vazio a:hover {
+    background-color: #6b877e;
+    color: #f5f2e9;
+}
+
+/* PAGINAÇÃO */
+
+.blog-lista-paginacao {
+    display: flex;
+    justify-content: center;
+    margin-top: 45px;
+}
+
+.blog-lista-paginacao nav {
+    font-family: 'Cormorant Garamond', serif;
+}
+
+.blog-lista-paginacao .page-link {
+    color: #3e746d;
+    background-color: #d9ded2;
+    border: none;
+    border-radius: 0 !important;
+    box-shadow: none;
+    margin: 0 3px;
+    font-size: 17px;
+}
+
+.blog-lista-paginacao .page-item.active .page-link {
+    color: #f5f2e9;
+    background-color: #7d958d;
+}
+
+.blog-lista-paginacao .page-link:hover {
+    color: #f5f2e9;
+    background-color: #6b877e;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 900px) {
+
+    .blog-lista-grid {
+        gap: 25px;
+    }
+
+    .blog-lista-imagem {
+        height: 260px;
+    }
+
+    .blog-lista-conteudo {
+        padding: 23px 22px;
+    }
+
+    .blog-lista-conteudo h2 {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .blog-lista-admin {
+        padding: 35px 5% 55px;
+    }
+
+    .blog-lista-topo {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .blog-lista-topo h1 {
+        font-size: 29px;
+    }
+
+    .blog-lista-topo p {
+        font-size: 18px;
+    }
+
+    .blog-lista-nova-publicacao {
+        width: 100%;
+    }
+
+    .blog-lista-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .blog-lista-imagem {
+        height: 260px;
+    }
+
+    .blog-lista-conteudo {
+        padding: 22px 20px;
+    }
+
+    .blog-lista-acoes {
+        gap: 8px;
+    }
+}
+.blog-lista-card {
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.blog-lista-imagem img {
+    border-radius: 0;
+}
+.blog-lista-topo h1 {
+    font-size: 48px;
+}
+.blog-lista-imagem {
+    height: 180px;
+}
+
+.blog-lista-conteudo {
+    padding: 18px 20px;
+}
+
+.blog-lista-card h2 {
+    font-size: 22px;
+}
+
+.blog-lista-descricao {
+    font-size: 16px;
+}

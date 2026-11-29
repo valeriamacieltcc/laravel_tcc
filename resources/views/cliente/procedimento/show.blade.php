@@ -103,6 +103,13 @@
 
 </div>
 
+<a
+    href="{{ route('cliente.procedimento.index') }}"
+    class="vm-agendamento-confirm vm-voltar"
+>
+    Voltar aos Procedimentos
+</a>
+
 <div class="vm-espaco-footer"></div>
 
 @include('_partials.footer')
@@ -113,5 +120,14 @@
     ></script>
 
 </body>
+<style>
+    a.vm-agendamento-confirm {
+    text-decoration: none !important;
+}
+
+a.vm-agendamento-confirm:hover {
+    text-decoration: none !important;
+}
+</style>
 
 </html>
