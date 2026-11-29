@@ -58,6 +58,10 @@
         rel="stylesheet"
         href="{{ asset('css/avaliacao.css') }}"
     >
+    <link
+    rel="stylesheet"
+    href="{{ asset('css/blog.css') }}"
+>
 
 </head>
 
