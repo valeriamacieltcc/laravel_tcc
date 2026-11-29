@@ -37,8 +37,6 @@
 
             <h1>{{ $vitrine->nome }}</h1>
 
-            <p>Detalhes do produto</p>
-
         </header>
 
         <!-- PRODUTO -->

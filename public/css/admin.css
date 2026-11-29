@@ -11939,3 +11939,309 @@ font-size: 14px;
 .blog-lista-descricao {
     font-size: 16px;
 }
+
+
+/* ================================
+   VISUALIZAÇÃO DO PRODUTO
+================================ */
+
+.produto-visualizacao {
+    background-color: #f5f2e9;
+    min-height: 80vh;
+    padding: 55px 5% 80px;
+}
+
+.produto-visualizacao-container {
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+/* CABEÇALHO */
+
+.produto-visualizacao-header {
+    margin-bottom: 35px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #b9c9bd;
+}
+
+.produto-visualizacao-header span {
+    display: block;
+    font-family: 'Playfair Display SC', serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #7d958d;
+    margin-bottom: 10px;
+}
+
+.produto-visualizacao-header h1 {
+    font-family: 'Playfair Display SC', serif;
+    font-size: 42px;
+    font-weight: 400;
+    color: #3e746d;
+    margin: 0 0 8px;
+}
+
+.produto-visualizacao-header p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-style: italic;
+    color: #71877e;
+    margin: 0;
+}
+
+/* CONTEÚDO PRINCIPAL */
+
+.produto-visualizacao-conteudo {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 40px;
+    align-items: stretch;
+    background-color: #d9ded2;
+    padding: 35px;
+    border-radius: 18px;
+}
+
+/* IMAGEM */
+
+.produto-visualizacao-foto {
+    width: 100%;
+    min-height: 420px;
+    background-color: #f5f2e9;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.produto-visualizacao-foto img {
+    width: 100%;
+    height: 100%;
+    min-height: 420px;
+    object-fit: cover;
+    display: block;
+}
+
+.produto-visualizacao-sem-foto {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    color: #71877e;
+    text-align: center;
+    padding: 20px;
+}
+
+/* INFORMAÇÕES */
+
+.produto-visualizacao-dados {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 17px;
+}
+
+.produto-visualizacao-identificacao {
+    margin-bottom: 8px;
+}
+
+.produto-visualizacao-identificacao span {
+    font-family: 'Playfair Display SC', serif;
+    font-size: 11px;
+    letter-spacing: 1.8px;
+    color: #7d958d;
+}
+
+.produto-visualizacao-identificacao h2 {
+    font-family: 'Playfair Display SC', serif;
+    font-size: 29px;
+    font-weight: 400;
+    color: #3e746d;
+    margin: 8px 0 0;
+}
+
+/* CAMPOS */
+
+.produto-visualizacao-campo {
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(62, 116, 109, 0.18);
+}
+
+.produto-visualizacao-campo span,
+.produto-visualizacao-preco span {
+    display: block;
+    font-family: 'Playfair Display SC', serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: #71877e;
+    margin-bottom: 5px;
+}
+
+.produto-visualizacao-campo p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    color: #3e554e;
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* PREÇO */
+
+.produto-visualizacao-preco {
+    padding: 15px 20px;
+    background-color: #f5f2e9;
+    border-radius: 10px;
+}
+
+.produto-visualizacao-preco strong {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 600;
+    color: #3e746d;
+}
+
+/* DISPONIBILIDADE */
+
+.produto-visualizacao-status {
+    display: inline-block;
+    font-size: 17px !important;
+    font-weight: 600;
+}
+
+.produto-visualizacao-status.status-disponivel {
+    color: #3e746d;
+}
+
+.produto-visualizacao-status.status-indisponivel {
+    color: #873836;
+}
+
+/* LINK DE CONTATO */
+
+.produto-visualizacao-link {
+    display: inline-block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    color: #3e746d;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    transition: color 0.2s ease;
+}
+
+.produto-visualizacao-link:hover {
+    color: #873836;
+}
+
+/* BOTÕES */
+
+.produto-visualizacao-acoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.produto-visualizacao-voltar,
+.produto-visualizacao-editar {
+    display: inline-block;
+    padding: 12px 27px;
+    border-radius: 8px;
+    font-family: 'Playfair Display SC', serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-decoration: none;
+    text-align: center;
+    transition: 0.25s ease;
+}
+
+.produto-visualizacao-voltar {
+    background-color: #d9ded2;
+    color: #3e746d;
+}
+
+.produto-visualizacao-voltar:hover {
+    background-color: #c5d0c5;
+    color: #3e746d;
+}
+
+.produto-visualizacao-editar {
+    background-color: #7d958d;
+    color: #ffffff;
+}
+
+.produto-visualizacao-editar:hover {
+    background-color: #6b877e;
+    color: #ffffff;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 850px) {
+    .produto-visualizacao-conteudo {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .produto-visualizacao-foto,
+    .produto-visualizacao-foto img {
+        min-height: 350px;
+        max-height: 450px;
+    }
+}
+
+@media (max-width: 576px) {
+    .produto-visualizacao {
+        padding: 35px 5% 55px;
+    }
+
+    .produto-visualizacao-header h1 {
+        font-size: 32px;
+    }
+
+    .produto-visualizacao-conteudo {
+        padding: 20px;
+        border-radius: 14px;
+    }
+
+    .produto-visualizacao-identificacao h2 {
+        font-size: 24px;
+    }
+
+    .produto-visualizacao-acoes {
+        flex-direction: column;
+    }
+
+    .produto-visualizacao-voltar,
+    .produto-visualizacao-editar {
+        width: 100%;
+    }
+}
+/* BOTÕES */
+
+.produto-visualizacao-acoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.produto-visualizacao-voltar,
+.produto-visualizacao-editar {
+    display: inline-block;
+    padding: 12px 27px;
+    border-radius: 0;
+    background-color: #7d958d;
+    color: #ffffff;
+    border: none;
+    font-family: 'Playfair Display SC', serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-decoration: none;
+    text-align: center;
+    transition: 0.25s ease;
+}
+
+.produto-visualizacao-voltar:hover,
+.produto-visualizacao-editar:hover {
+    background-color: #6b877e;
+    color: #ffffff;
+}
