@@ -708,3 +708,222 @@ body:has(.blog-filtros) .container.py-5 .row.g-4 > .text-center h3 {
     }
 
 }
+
+
+/* ver mais */
+
+
+/* =========================================
+   PÁGINA DE PUBLICAÇÕES - ESTILO SOCIAL
+   Valéria Maciel Estética
+========================================= */
+
+:root {
+    --social-creme: #f6f5e5;
+    --social-verde: #2c7771;
+    --social-verde-escuro: #245e59;
+    --social-verde-claro: #e5eee8;
+    --social-texto: #414b45;
+    --social-cinza: #89918b;
+    --social-branco: #fffefa;
+}
+
+/* Fundo */
+body {
+    background: var(--social-creme);
+    color: var(--social-texto);
+}
+
+/* Área principal */
+main,
+.container {
+    position: relative;
+}
+
+/* Botão voltar */
+a.btn.btn-secondary {
+    background: transparent;
+    border: 1px solid #b9c9bd;
+    color: var(--social-verde);
+    border-radius: 30px;
+    padding: 9px 20px;
+    transition: .3s ease;
+}
+
+a.btn.btn-secondary:hover {
+    background: var(--social-verde);
+    color: white;
+    transform: translateX(-4px);
+}
+
+/* Cartão da publicação */
+article.card {
+    max-width: 760px;
+    margin: 30px auto;
+    border: none;
+    border-radius: 24px;
+    overflow: hidden;
+    background: var(--social-branco);
+    box-shadow: 0 8px 30px rgba(44, 119, 113, .09) !important;
+}
+
+/* Imagem da publicação */
+article .card-img-top {
+    width: 100%;
+    height: 390px !important;
+    object-fit: cover;
+    border-radius: 0;
+}
+
+/* Conteúdo */
+article .card-body {
+    padding: 28px 32px;
+}
+
+/* Categoria */
+article .badge {
+    display: inline-block;
+    background: var(--social-verde-claro) !important;
+    color: var(--social-verde-escuro) !important;
+    border-radius: 30px;
+    padding: 8px 15px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .5px;
+}
+
+/* Título */
+article h1 {
+    color: var(--social-verde-escuro);
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.2;
+    margin: 17px 0 10px;
+}
+
+/* Autor e informações */
+article .text-muted {
+    color: var(--social-cinza) !important;
+}
+
+/* Texto da publicação */
+article .card-body > p {
+    color: var(--social-texto);
+    font-size: 17px;
+    line-height: 1.8;
+    margin-top: 22px;
+}
+
+/* Área de curtida */
+article form.mb-4 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-top: 1px solid #edf0e9;
+    padding-top: 20px;
+    margin-top: 25px;
+}
+
+/* Botões */
+article .btn {
+    border-radius: 30px;
+    padding: 9px 20px;
+    transition: .25s ease;
+}
+
+article .btn-danger {
+    background: #d96b78;
+    border-color: #d96b78;
+}
+
+article .btn-outline-danger {
+    color: #d96b78;
+    border-color: #e5a1a8;
+}
+
+article .btn-danger:hover,
+article .btn-outline-danger:hover {
+    background: #c65365;
+    color: white;
+    border-color: #c65365;
+    transform: scale(1.04);
+}
+
+article .btn-primary {
+    background: var(--social-verde);
+    border-color: var(--social-verde);
+}
+
+article .btn-primary:hover {
+    background: var(--social-verde-escuro);
+    border-color: var(--social-verde-escuro);
+}
+
+/* Comentários */
+article h4 {
+    color: var(--social-verde-escuro);
+    font-size: 23px;
+    margin: 30px 0 18px;
+}
+
+/* Campo de comentário */
+article textarea.form-control {
+    min-height: 100px;
+    resize: vertical;
+    border: 1px solid #dce5dc;
+    border-radius: 18px;
+    padding: 15px 18px;
+    background: #fbfcf8;
+    box-shadow: none;
+}
+
+article textarea.form-control:focus {
+    border-color: var(--social-verde);
+    box-shadow: 0 0 0 3px rgba(44, 119, 113, .10);
+}
+
+/* Comentários individuais */
+article .border.rounded.p-3.mt-3 {
+    border: none !important;
+    background: #f4f7f1;
+    border-radius: 18px !important;
+    padding: 18px 20px !important;
+    margin-top: 14px !important;
+    transition: .25s ease;
+}
+
+article .border.rounded.p-3.mt-3:hover {
+    background: #edf3ec;
+    transform: translateY(-2px);
+}
+
+article .border.rounded.p-3.mt-3 strong {
+    color: var(--social-verde-escuro);
+    display: block;
+    margin-bottom: 7px;
+}
+
+article .border.rounded.p-3.mt-3 p {
+    margin: 0;
+    line-height: 1.6;
+    color: var(--social-texto);
+}
+
+/* Responsividade */
+@media (max-width: 576px) {
+    article.card {
+        margin: 20px 8px;
+        border-radius: 19px;
+    }
+
+    article .card-img-top {
+        height: 270px !important;
+    }
+
+    article .card-body {
+        padding: 21px 19px;
+    }
+
+    article .card-body > p {
+        font-size: 16px;
+    }
+}

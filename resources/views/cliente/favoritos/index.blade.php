@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
 
@@ -43,7 +44,6 @@
         rel="stylesheet"
         href="{{ asset('css/style.css') }}"
     >
-    
 
 </head>
 
@@ -52,21 +52,22 @@
 @include('_partials.header')
 
 <div class="container mt-5">
-<div class="meus-agendamentos-header">
 
-                <div class="meus-agendamentos-header-info">
+    <div class="meus-agendamentos-header">
 
-                    <h1 class="meus-agendamentos-title">
-                        Meus Favoritos
-                    </h1>
+        <div class="meus-agendamentos-header-info">
 
-                    <p class="meus-agendamentos-description">
-                      Visualize seus procedimentos favoritados
-                    </p>
+            <h1 class="meus-agendamentos-title">
+                Meus Favoritos
+            </h1>
 
-                </div>
+            <p class="meus-agendamentos-description">
+                Visualize seus procedimentos favoritados
+            </p>
 
-            </div>
+        </div>
+
+    </div>
 
 
     @if($favoritos->isEmpty())
@@ -75,144 +76,162 @@
 
     @else
 
-    <div class="vm-favoritos-grid">
+        <div class="vm-favoritos-grid">
 
-@foreach($favoritos as $favorito)
+            @foreach($favoritos as $favorito)
 
-    {{-- PROCEDIMENTO — ORIGINAL --}}
+                {{-- PROCEDIMENTO --}}
 
-    @if($favorito->procedimento)
+                @if($favorito->procedimento)
 
-    <div class="vm-favorito-card">
+                    <div class="vm-favorito-card">
 
-        @if($favorito->procedimento->imagem)
-            <div class="vm-favorito-imagem">
-            <img
-    src="{{ Str::startsWith($favorito->procedimento->imagem, ['http://', 'https://'])
-        ? $favorito->procedimento->imagem
-        : asset('storage/' . ltrim($favorito->procedimento->imagem, '/')) }}"
-    alt="{{ $favorito->procedimento->nome }}"
->
-            </div>
-        @endif
+                        @if($favorito->procedimento->imagem)
 
-        <div class="vm-favorito-conteudo">
+                            @php
+                                $imagem = $favorito->procedimento->imagem;
 
-            <span class="vm-favorito-label">
-                PROCEDIMENTO
-            </span>
+                                if (!Str::startsWith($imagem, ['http://', 'https://'])) {
 
-            <h2 class="vm-favorito-titulo">
-                {{ $favorito->procedimento->nome }}
-            </h2>
+                                    if (Str::startsWith($imagem, 'imagem/')) {
+                                        $imagem = asset($imagem);
+                                    } else {
+                                        $imagem = asset('storage/' . ltrim($imagem, '/'));
+                                    }
 
-            <div class="vm-favorito-linha"></div>
+                                }
+                            @endphp
 
-            <p class="vm-favorito-descricao">
-                {{ $favorito->procedimento->descricao }}
-            </p>
+                            <div class="vm-favorito-imagem">
 
-            <div class="vm-favorito-acoes">
+                                <img
+                                    src="{{ $imagem }}"
+                                    alt="{{ $favorito->procedimento->nome }}"
+                                >
 
-                <a
-                    href="{{ route('cliente.procedimentos.show', $favorito->procedimento->id) }}"
-                    class="vm-favorito-ver"
-                >
-                    VER PROCEDIMENTO
-                </a>
+                            </div>
 
-                <form
-                    action="{{ route('cliente.favoritos.toggle', $favorito->procedimento->id) }}"
-                    method="POST"
-                >
-                    @csrf
+                        @endif
 
-                    <button
-                        type="submit"
-                        class="vm-favorito-remover"
-                    >
-                        REMOVER DOS FAVORITOS
-                    </button>
+                        <div class="vm-favorito-conteudo">
 
-                </form>
+                            <span class="vm-favorito-label">
+                                PROCEDIMENTO
+                            </span>
 
-            </div>
+                            <h2 class="vm-favorito-titulo">
+                                {{ $favorito->procedimento->nome }}
+                            </h2>
 
-        </div>
+                            <div class="vm-favorito-linha"></div>
 
-    </div>
+                            <p class="vm-favorito-descricao">
+                                {{ $favorito->procedimento->descricao }}
+                            </p>
 
-    @endif
+                            <div class="vm-favorito-acoes">
+
+                                <a
+                                    href="{{ route('cliente.procedimentos.show', $favorito->procedimento->id) }}"
+                                    class="vm-favorito-ver"
+                                >
+                                    VER PROCEDIMENTO
+                                </a>
+
+                                <form
+                                    action="{{ route('cliente.favoritos.toggle', $favorito->procedimento->id) }}"
+                                    method="POST"
+                                >
+                                    @csrf
+
+                                    <button
+                                        type="submit"
+                                        class="vm-favorito-remover"
+                                    >
+                                        REMOVER DOS FAVORITOS
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                @endif
 
 
-    {{-- PRODUTO / VITRINE — ADICIONADO --}}
+                {{-- PRODUTO / VITRINE --}}
 
-    @if($favorito->vitrine)
+                @if($favorito->vitrine)
 
-    <div class="vm-favorito-card">
+                    <div class="vm-favorito-card">
 
-        @if($favorito->vitrine->imagem)
-            <div class="vm-favorito-imagem">
-            <img
-    src="{{ Str::startsWith($favorito->vitrine->imagem, ['http://', 'https://'])
-        ? $favorito->vitrine->imagem
-        : asset('storage/' . ltrim($favorito->vitrine->imagem, '/')) }}"
-    alt="{{ $favorito->vitrine->nome }}"
->
-            </div>
-        @endif
+                        @if($favorito->vitrine->imagem)
 
-        <div class="vm-favorito-conteudo">
+                            <div class="vm-favorito-imagem">
 
-            <span class="vm-favorito-label">
-                PRODUTO
-            </span>
+                                <img
+                                    src="{{ Str::startsWith($favorito->vitrine->imagem, ['http://', 'https://'])
+                                        ? $favorito->vitrine->imagem
+                                        : asset('storage/' . ltrim($favorito->vitrine->imagem, '/')) }}"
+                                    alt="{{ $favorito->vitrine->nome }}"
+                                >
 
-            <h2 class="vm-favorito-titulo">
-                {{ $favorito->vitrine->nome }}
-            </h2>
+                            </div>
 
-            <div class="vm-favorito-linha"></div>
+                        @endif
 
-            <p class="vm-favorito-descricao">
-                {{ $favorito->vitrine->descricao }}
-            </p>
+                        <div class="vm-favorito-conteudo">
 
-            <div class="vm-favorito-acoes">
+                            <span class="vm-favorito-label">
+                                PRODUTO
+                            </span>
 
-                <a
-                    href="{{ route('cliente.vitrine.show', $favorito->vitrine->id) }}"
-                    class="vm-favorito-ver"
-                >
-                    VER PRODUTO
-                </a>
+                            <h2 class="vm-favorito-titulo">
+                                {{ $favorito->vitrine->nome }}
+                            </h2>
 
-                <form
-                    action="{{ route('cliente.favoritos.vitrine.toggle', $favorito->vitrine->id) }}"
-                    method="POST"
-                >
-                    @csrf
+                            <div class="vm-favorito-linha"></div>
 
-                    <button
-                        type="submit"
-                        class="vm-favorito-remover"
-                    >
-                        REMOVER DOS FAVORITOS
-                    </button>
+                            <p class="vm-favorito-descricao">
+                                {{ $favorito->vitrine->descricao }}
+                            </p>
 
-                </form>
+                            <div class="vm-favorito-acoes">
 
-            </div>
+                                <a
+                                    href="{{ route('cliente.vitrine.show', $favorito->vitrine->id) }}"
+                                    class="vm-favorito-ver"
+                                >
+                                    VER PRODUTO
+                                </a>
 
-        </div>
+                                <form
+                                    action="{{ route('cliente.favoritos.vitrine.toggle', $favorito->vitrine->id) }}"
+                                    method="POST"
+                                >
+                                    @csrf
 
-    </div>
+                                    <button
+                                        type="submit"
+                                        class="vm-favorito-remover"
+                                    >
+                                        REMOVER DOS FAVORITOS
+                                    </button>
 
-    @endif
+                                </form>
 
-@endforeach
+                            </div>
 
-</div>
+                        </div>
+
+                    </div>
+
+                @endif
+
+            @endforeach
 
         </div>
 
