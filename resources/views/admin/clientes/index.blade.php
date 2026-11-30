@@ -101,11 +101,12 @@
                                     {{-- FOTO --}}
 
 <td>
-
     @if($cliente->foto_perfil)
 
         <img
-            src="{{ asset('storage/' . $cliente->foto_perfil) }}"
+            src="{{ \Illuminate\Support\Str::startsWith($cliente->foto_perfil, ['http://', 'https://'])
+                ? $cliente->foto_perfil
+                : asset('storage/' . $cliente->foto_perfil) }}"
             class="admin-clientes-imagem"
             alt="Foto de {{ $cliente->user->name }}"
         >
@@ -132,8 +133,8 @@
         </span>
 
     @endif
-
 </td>
+
 
                                     {{-- NOME --}}
                                     <td>

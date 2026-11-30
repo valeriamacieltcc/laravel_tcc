@@ -91,12 +91,12 @@
                         <!-- IMAGEM -->
                         @if($post->imagem)
 
-                            <div class="blog-lista-imagem">
-                                <img
-                                    src="{{ asset('storage/' . $post->imagem) }}"
-                                    alt="{{ $post->titulo }}"
-                                >
-                            </div>
+                          <div class="blog-lista-imagem">
+    <img
+        src="{{ $post->imagem }}"
+        alt="{{ $post->titulo }}"
+    >
+</div>
 
                         @endif
 

@@ -41,18 +41,30 @@
             <article class="blog-post-admin-card">
 
                 <!-- IMAGEM -->
-                @if($post->imagem)
+               @if($post->imagem)
 
-                    <div class="blog-post-admin-imagem">
+    @php
+        $imagemPost = $post->imagem;
 
-                        <img
-                            src="{{ asset('storage/' . $post->imagem) }}"
-                            alt="{{ $post->titulo }}"
-                        >
+        if (\Illuminate\Support\Str::startsWith($imagemPost, ['http://', 'https://'])) {
+            $caminhoPost = $imagemPost;
+        } elseif (\Illuminate\Support\Str::startsWith($imagemPost, 'imagem/')) {
+            $caminhoPost = asset($imagemPost);
+        } else {
+            $caminhoPost = asset('storage/' . $imagemPost);
+        }
+    @endphp
 
-                    </div>
+    <div class="blog-post-admin-imagem">
 
-                @endif
+        <img
+            src="{{ $caminhoPost }}"
+            alt="{{ $post->titulo }}"
+        >
+
+    </div>
+
+@endif
 
 
                 <!-- CONTEÚDO -->

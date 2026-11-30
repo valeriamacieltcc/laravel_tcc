@@ -28,14 +28,9 @@
     >
 
     <!-- CSS DO PERFIL -->
-    <link
-        rel="stylesheet"
-        href="{{ asset('css/home.css') }}"
-    >
-    <link
-        rel="stylesheet"
-        href="{{ asset('css/style.css') }}"
-    >
+    <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
+<link rel="stylesheet" href="{{ asset('css/style.css') }}">
+<link rel="stylesheet" href="{{ asset('css/home.css') }}">
 
 </head>
 

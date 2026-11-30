@@ -61,25 +61,28 @@
 
     <section class="cliente-admin-cabecalho">
 
-        <div class="cliente-admin-foto">
+       
+<div class="cliente-admin-foto">
 
-            @if($cliente->foto_perfil)
+    @if($cliente->foto_perfil)
 
-                <img
-                    src="{{ asset('storage/' . $cliente->foto_perfil) }}"
-                    alt="Foto de {{ $cliente->user->name ?? 'Cliente' }}"
-                >
+        <img
+            src="{{ \Illuminate\Support\Str::startsWith($cliente->foto_perfil, ['http://', 'https://'])
+                ? $cliente->foto_perfil
+                : asset('storage/' . $cliente->foto_perfil) }}"
+            alt="Foto de {{ $cliente->user->name ?? 'Cliente' }}"
+        >
 
-            @else
+    @else
 
-                <img
-                    src="{{ asset('imagem/perfil-padrao.png') }}"
-                    alt="Foto padrão"
-                >
+        <img
+            src="{{ asset('imagem/perfil-padrao.png') }}"
+            alt="Foto padrão"
+        >
 
-            @endif
+    @endif
 
-        </div>
+</div>
 
 
         <div class="cliente-admin-nome">
@@ -699,93 +702,103 @@
 
                     <!-- FOTOS -->
 
-                    <div class="comparacao-fotos-admin">
+                  <!-- FOTOS -->
+
+<div class="comparacao-fotos-admin">
+
+    <!-- ANTES -->
+    <div class="comparacao-foto-admin">
+
+        <div class="foto-titulo">
+            Antes
+        </div>
+
+        @if($foto->foto_antes)
+
+            @php
+                $imagemAntes = $foto->foto_antes;
+
+                if (\Illuminate\Support\Str::startsWith($imagemAntes, ['http://', 'https://'])) {
+                    $caminhoAntes = $imagemAntes;
+                } elseif (\Illuminate\Support\Str::startsWith($imagemAntes, 'imagem/')) {
+                    $caminhoAntes = asset($imagemAntes);
+                } else {
+                    $caminhoAntes = asset('storage/' . $imagemAntes);
+                }
+            @endphp
+
+            <img
+                src="{{ $caminhoAntes }}"
+                alt="Foto antes do procedimento"
+            >
+
+        @else
+
+            <div class="foto-vazia-admin">
+                Sem foto de antes
+            </div>
+
+        @endif
+
+    </div>
 
 
-                        <!-- ANTES -->
+    <!-- DEPOIS -->
+    <div class="comparacao-foto-admin">
 
-                        <div class="comparacao-foto-admin">
+        <div class="foto-titulo">
+            Depois
+        </div>
 
-                            <div class="foto-titulo">
-                                Antes
-                            </div>
+        @if($foto->foto_depois)
 
+            @php
+                $imagemDepois = $foto->foto_depois;
 
-                            @if($foto->foto_antes)
+                if (\Illuminate\Support\Str::startsWith($imagemDepois, ['http://', 'https://'])) {
+                    $caminhoDepois = $imagemDepois;
+                } elseif (\Illuminate\Support\Str::startsWith($imagemDepois, 'imagem/')) {
+                    $caminhoDepois = asset($imagemDepois);
+                } else {
+                    $caminhoDepois = asset('storage/' . $imagemDepois);
+                }
+            @endphp
 
-                                <img
-                                    src="{{ asset(
-                                        'storage/' .
-                                        $foto->foto_antes
-                                    ) }}"
-                                    alt="Foto antes do procedimento"
-                                >
+            <img
+                src="{{ $caminhoDepois }}"
+                alt="Foto depois do procedimento"
+            >
 
-                            @else
+        @else
 
-                                <div class="foto-vazia-admin">
-                                    Sem foto de antes
-                                </div>
+            <div class="foto-vazia-admin">
+                Sem foto de depois
+            </div>
 
-                            @endif
+        @endif
 
-                        </div>
+    </div>
 
-
-
-                        <!-- DEPOIS -->
-
-                        <div class="comparacao-foto-admin">
-
-                            <div class="foto-titulo">
-                                Depois
-                            </div>
-
-
-                            @if($foto->foto_depois)
-
-                                <img
-                                    src="{{ asset(
-                                        'storage/' .
-                                        $foto->foto_depois
-                                    ) }}"
-                                    alt="Foto depois do procedimento"
-                                >
-
-                            @else
-
-                                <div class="foto-vazia-admin">
-                                    Sem foto de depois
-                                </div>
-
-                            @endif
-
-                        </div>
+</div>
 
 
-                    </div>
+<!-- OBSERVAÇÃO ABAIXO DAS FOTOS -->
 
+@if($foto->observacao)
 
+    <div class="observacao-foto-admin">
 
-                    <!-- OBSERVAÇÃO -->
+        <span>
+            Observação
+        </span>
 
-                    @if($foto->observacao)
+        <p>
+            {{ $foto->observacao }}
+        </p>
 
-                        <div class="observacao-foto-admin">
+    </div>
 
-                            <span>
-                                Observação
-                            </span>
-
-                            <p>
-                                {{ $foto->observacao }}
-                            </p>
-
-                        </div>
-
-                    @endif
-
-
+@endif
 
                     <!-- EXCLUIR -->
 

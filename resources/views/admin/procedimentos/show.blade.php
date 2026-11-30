@@ -67,8 +67,20 @@
 </p>
 
 @if($procedimento->imagem)
+    @php
+        $imagem = $procedimento->imagem;
+
+        if (\Illuminate\Support\Str::startsWith($imagem, ['http://', 'https://'])) {
+            $caminhoImagem = $imagem;
+        } elseif (\Illuminate\Support\Str::startsWith($imagem, 'imagem/')) {
+            $caminhoImagem = asset($imagem);
+        } else {
+            $caminhoImagem = asset('storage/' . $imagem);
+        }
+    @endphp
+
     <img
-        src="{{ asset('storage/' . $procedimento->imagem) }}"
+        src="{{ $caminhoImagem }}"
         width="300"
         alt="{{ $procedimento->nome }}"
     >

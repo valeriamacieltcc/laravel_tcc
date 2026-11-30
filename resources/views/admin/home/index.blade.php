@@ -19,7 +19,10 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
         rel="stylesheet">
 
-    <link rel="stylesheet" href="{{ asset('css/home.css') }}">
+    
+    <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
+<link rel="stylesheet" href="{{ asset('css/style.css') }}">
+<link rel="stylesheet" href="{{ asset('css/home.css') }}">
 
 </head>
 
@@ -47,27 +50,37 @@
                     class="carousel slide"
                     data-bs-ride="carousel">
 
-                    <div class="carousel-inner">
+                    
+<div class="carousel-inner">
 
-                        <div class="carousel-item active">
-                            <img src="{{ $home->banner_1 }}"
-                                class="d-block w-100"
-                                alt="Banner 1">
-                        </div>
+    <div class="carousel-item active">
+        <img
+            src="{{ \Illuminate\Support\Str::startsWith($home->banner_1, ['http://', 'https://'])
+                ? $home->banner_1
+                : asset($home->banner_1) }}"
+            class="d-block w-100"
+            alt="Banner 1">
+    </div>
 
-                        <div class="carousel-item">
-                            <img src="{{ $home->banner_2 }}"
-                                class="d-block w-100"
-                                alt="Banner 2">
-                        </div>
+    <div class="carousel-item">
+        <img
+            src="{{ \Illuminate\Support\Str::startsWith($home->banner_2, ['http://', 'https://'])
+                ? $home->banner_2
+                : asset($home->banner_2) }}"
+            class="d-block w-100"
+            alt="Banner 2">
+    </div>
 
-                        <div class="carousel-item">
-                            <img src="{{ $home->banner_3 }}"
-                                class="d-block w-100"
-                                alt="Banner 3">
-                        </div>
+    <div class="carousel-item">
+        <img
+            src="{{ \Illuminate\Support\Str::startsWith($home->banner_3, ['http://', 'https://'])
+                ? $home->banner_3
+                : asset($home->banner_3) }}"
+            class="d-block w-100"
+            alt="Banner 3">
+    </div>
 
-                    </div>
+</div>
 
                     <button class="carousel-control-prev"
                         type="button"
